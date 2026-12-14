@@ -40,7 +40,7 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'duplicate-organize': {
-        title: 'Duplikat & Atur Halaman PDF Online | Merah Putih',
+        title: 'Duplikat & Atur Halaman Berkas PDF | Merah Putih',
         description:
             'Susun ulang halaman PDF dengan tarik dan lepas, gandakan halaman tertentu, atau hapus yang tidak perlu. Gratis, diproses di browser tanpa upload.',
         h1: 'Duplikat & Atur Halaman PDF',
@@ -114,7 +114,7 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'add-blank-page': {
-        title: 'Sisipkan Halaman Kosong ke PDF Online | Merah Putih',
+        title: 'Sisipkan Halaman Kosong ke Berkas PDF | Merah Putih',
         description:
             'Tambahkan halaman kosong di awal, tengah, atau akhir dokumen PDF dengan menentukan nomor halaman. Gratis dan diproses di browser tanpa upload.',
         h1: 'Sisipkan Halaman Kosong ke PDF',
@@ -151,7 +151,7 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'reverse-pages': {
-        title: 'Balik Urutan Halaman PDF Online | Merah Putih',
+        title: 'Balik Urutan Halaman Berkas PDF | Merah Putih',
         description:
             'Balik urutan semua halaman PDF sehingga halaman terakhir menjadi pertama. Berguna untuk hasil pindai terbalik. Gratis, diproses di browser tanpa upload.',
         h1: 'Balik Urutan Halaman PDF',
@@ -337,7 +337,7 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'remove-metadata': {
-        title: 'Hapus Metadata PDF Online Gratis | Merah Putih',
+        title: 'Hapus Metadata Berkas PDF Gratis | Merah Putih',
         description:
             'Kosongkan judul, penulis, subjek, kata kunci, pembuat, dan produser dari PDF sebelum dibagikan. Diproses di browser tanpa upload ke server.',
         h1: 'Hapus Metadata PDF',
@@ -374,7 +374,7 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'change-permissions': {
-        title: 'Ubah Izin Akses & Password PDF Online | Merah Putih',
+        title: 'Ubah Izin Akses & Password Berkas PDF | Merah Putih',
         description:
             'Buka kunci PDF lalu simpan ulang dengan password pengguna, password pemilik, dan izin cetak, salin, atau ubah yang baru. Diproses di browser.',
         h1: 'Ubah Izin Akses & Password PDF',
@@ -524,7 +524,7 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'add-blank-page': {
-        title: 'Insert a Blank Page into a PDF Online | Merah Putih',
+        title: 'Insert a Blank Page into a PDF Files | Merah Putih',
         description:
             'Add an empty page at the start, middle, or end of a PDF by choosing a page number. Free, and processed in your browser without any upload.',
         h1: 'Insert a Blank Page into a PDF',

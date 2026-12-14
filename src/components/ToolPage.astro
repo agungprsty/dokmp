@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ToolHeader from '../components/ToolHeader.astro';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ToolWorkspace from '../components/ToolWorkspace.astro';
 import ToolModals from '../components/ToolModals.astro';
@@ -61,9 +61,9 @@ const jsonLd = [
 ];
 ---
 <Base title={content.title} description={content.description} locale={locale} path={path} alternates={alternates} jsonLd={jsonLd} needs={needs}>
-    <ToolHeader locale={locale} altHref={altHref} />
+    <Header locale={locale} altHref={altHref} />
 
-    <main id="top">
+    <main id="top" class="tool-page">
         <section class="tool-hero">
             <div class="dmp-container">
                 <nav class="breadcrumb" aria-label="Breadcrumb"><a href={`/${locale}/`}>{t.toolPage.home}</a> / <span>{tool.name}</span></nav>

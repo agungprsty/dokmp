@@ -4,10 +4,10 @@ import type { ToolContent } from './tools-id.js';
 
 export const contentId: Record<string, ToolContent> = {
     edit: {
-        title: 'Edit PDF Online: Anotasi, Sorot, Gambar | Merah Putih',
+        title: 'Edit Berkas PDF: Anotasi, Sorot, Gambar | Merah Putih',
         description:
             'Beri anotasi, sorot teks, menggambar, tambah komentar dan bentuk, atau sensor bagian PDF lewat editor di browser. Berkas dibuka dari perangkat Anda.',
-        h1: 'Edit PDF Online',
+        h1: 'Edit Berkas PDF',
         intro:
             'Edit PDF membuka ruang kerja bernama PDF Studio untuk menandai dan mengoreksi dokumen: menyorot kalimat penting, menggambar, memberi komentar, menambah bentuk, menyensor bagian tertentu, sampai mengambil tangkapan layar. Cocok saat Anda perlu memberi catatan pada draf kontrak atau laporan sebelum dikirim kembali.',
         steps: [
@@ -78,7 +78,7 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'add-header-footer': {
-        title: 'Tambah Header dan Footer PDF Online | Merah Putih',
+        title: 'Tambah Header dan Footer Berkas PDF | Merah Putih',
         description:
             'Tambahkan teks di margin atas dan bawah PDF: kiri, tengah, atau kanan. Mendukung {page} dan {total}, rentang halaman, ukuran dan warna font.',
         h1: 'Tambah Header & Footer ke PDF',
@@ -115,10 +115,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     cropper: {
-        title: 'Potong PDF Online: Pangkas Margin Halaman | Merah Putih',
+        title: 'Potong Berkas PDF: Pangkas Margin Halaman | Merah Putih',
         description:
             'Potong area halaman PDF secara visual dengan pratinjau langsung. Pilih mode biasa atau destruktif, dan terapkan ke satu atau semua halaman.',
-        h1: 'Potong PDF Online',
+        h1: 'Potong Berkas PDF',
         intro:
             'Pemotong PDF memungkinkan Anda memangkas margin kosong, membuang header yang tidak perlu, atau mengambil satu bagian saja dari halaman. Geser kotak potong di atas gambar halaman, lalu pilih apakah bagian di luar kotak hanya disembunyikan atau dibuang sungguhan.',
         steps: [
@@ -152,10 +152,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'form-filler': {
-        title: 'Isi Formulir PDF Online dengan Pratinjau | Merah Putih',
+        title: 'Isi Formulir Berkas PDF dengan Pratinjau | Merah Putih',
         description:
             'Isi kolom teks, kotak centang, pilihan, dan dropdown pada formulir PDF interaktif dengan pratinjau langsung, lalu unduh. Diproses di browser Anda.',
-        h1: 'Isi Formulir PDF Online',
+        h1: 'Isi Formulir Berkas PDF',
         intro:
             'Banyak formulir resmi, aplikasi, dan surat pernyataan dibagikan sebagai PDF interaktif. Alat ini membaca kolom yang ada di dalamnya, menampilkannya sebagai daftar isian di samping, dan memperbarui pratinjau halaman setiap kali Anda mengetik.',
         steps: [
@@ -299,7 +299,7 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'change-background-color': {
-        title: 'Ubah Warna Latar PDF Online Gratis | Merah Putih',
+        title: 'Ubah Warna Latar Berkas PDF Gratis | Merah Putih',
         description:
             'Beri warna latar baru pada setiap halaman PDF dengan pemilih warna, misalnya krem atau abu-abu lembut. Hasil tetap vektor. Tanpa upload ke server.',
         h1: 'Ubah Warna Latar PDF',
@@ -335,7 +335,7 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'change-text-color': {
-        title: 'Ubah Warna Teks PDF Online | Merah Putih',
+        title: 'Ubah Warna Teks Berkas PDF | Merah Putih',
         description:
             'Ubah warna teks gelap pada PDF menjadi warna pilihan Anda dengan pratinjau sebelum dan sesudah. Hasil berupa gambar, tanpa upload ke server.',
         h1: 'Ubah Warna Teks PDF',
@@ -374,10 +374,10 @@ export const contentId: Record<string, ToolContent> = {
 
 export const contentEn: Record<string, ToolContent> = {
     edit: {
-        title: 'Edit PDF Online: Annotate, Highlight, Draw | Merah Putih',
+        title: 'Edit PDF Files: Annotate, Highlight, Draw | Merah Putih',
         description:
             'Annotate, highlight, draw, add comments and shapes, or redact parts of a PDF in an in-browser editor. Your file is opened from your own device.',
-        h1: 'Edit PDF Online',
+        h1: 'Edit PDF Files',
         intro:
             'Edit PDF opens a workspace called PDF Studio for marking up documents: highlight key sentences, draw, leave comments, add shapes, redact sections, or take a screenshot. It suits the moment you need to annotate a contract draft or a report before sending it back.',
         steps: [
@@ -448,7 +448,7 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'add-header-footer': {
-        title: 'Add Headers and Footers to a PDF Online | Merah Putih',
+        title: 'Add Headers and Footers to a PDF Files | Merah Putih',
         description:
             'Put custom text in the top and bottom margins of a PDF: left, center, or right. Supports {page} and {total}, page ranges, font size, and color.',
         h1: 'Add Headers & Footers to PDF',
@@ -488,7 +488,7 @@ export const contentEn: Record<string, ToolContent> = {
         title: 'Crop PDF Pages Online: Trim Margins Visually | Merah Putih',
         description:
             'Crop PDF pages visually with a live preview. Choose a standard or destructive crop and apply it to a single page or to every page in the file.',
-        h1: 'Crop PDF Online',
+        h1: 'Crop PDF Files',
         intro:
             'The PDF cropper trims wide margins, cuts off a stray header, or keeps just one region of a page. Drag a crop box over the page image, then decide whether everything outside the box is merely hidden or really thrown away.',
         steps: [

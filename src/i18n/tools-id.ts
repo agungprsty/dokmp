@@ -24,10 +24,10 @@ export interface ToolContent {
 
 const baseContentId: Record<string, ToolContent> = {
     merge: {
-        title: 'Gabung PDF Online Gratis, Tanpa Upload | Merah Putih',
+        title: 'Gabung Berkas PDF Gratis, Tanpa Upload | Merah Putih',
         description:
             'Gabungkan beberapa file PDF jadi satu, atur urutannya, atau ambil halaman tertentu saja. Gratis, tanpa watermark, diproses di browser tanpa upload.',
-        h1: 'Gabung PDF Online',
+        h1: 'Gabung Berkas PDF',
         intro:
             'Gabung PDF membantu Anda menyatukan beberapa berkas PDF menjadi satu dokumen rapi, misalnya KTP, KK, ijazah, dan surat lamaran yang harus diunggah sebagai satu file. Seluruh proses berjalan di browser Anda, jadi berkas tidak dikirim ke server mana pun.',
         steps: [
@@ -61,10 +61,10 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     split: {
-        title: 'Pisah PDF Online: Ambil Halaman Tertentu | Merah Putih',
+        title: 'Pisah Berkas PDF: Ambil Halaman Tertentu | Merah Putih',
         description:
             'Pisahkan PDF berdasarkan rentang halaman, halaman ganjil atau genap, atau jadikan setiap halaman berkas sendiri dalam ZIP. Gratis dan 100% di browser.',
-        h1: 'Pisah PDF Online',
+        h1: 'Pisah Berkas PDF',
         intro:
             'Pisah PDF mengambil halaman yang Anda perlukan dari sebuah dokumen dan menyimpannya sebagai berkas baru. Cocok untuk memotong satu bab dari buku, mengambil lembar tanda tangan dari kontrak, atau membagi dokumen besar agar mudah dikirim lewat email.',
         steps: [
@@ -98,10 +98,10 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     compress: {
-        title: 'Kompres PDF Online: Kecilkan Ukuran File | Merah Putih',
+        title: 'Kompres Berkas PDF: Kecilkan Ukuran File | Merah Putih',
         description:
             'Kecilkan ukuran PDF untuk portal CPNS, lamaran kerja, atau email. Empat tingkat kompresi, diproses di browser tanpa upload dan tanpa watermark.',
-        h1: 'Kompres PDF Online',
+        h1: 'Kompres Berkas PDF',
         intro:
             'Kompres PDF memperkecil ukuran berkas agar lolos batas unggah portal pendaftaran, beasiswa, atau email. Anda memilih tingkat kompresi dan metode yang sesuai jenis dokumen, lalu membandingkan ukuran sebelum dan sesudahnya. Semua dikerjakan di perangkat Anda.',
         steps: [
@@ -172,10 +172,10 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     'jpg-to-pdf': {
-        title: 'JPG ke PDF Online: Gabung Foto Jadi Satu PDF | Merah Putih',
+        title: 'JPG ke Berkas PDF: Gabung Foto Jadi Satu PDF | Merah Putih',
         description:
             'Ubah satu atau banyak foto JPG menjadi satu berkas PDF. Cocok untuk KTP, ijazah, dan berkas pendaftaran. Gratis, tanpa upload, tanpa watermark.',
-        h1: 'JPG ke PDF Online',
+        h1: 'JPG ke Berkas PDF',
         intro:
             'JPG ke PDF menyatukan satu atau beberapa foto menjadi satu dokumen PDF. Alat ini praktis untuk memotret berkas pakai kamera ponsel lalu mengirimkannya sebagai PDF, misalnya KTP, ijazah, atau bukti pembayaran. Konversi berlangsung di browser tanpa mengunggah foto Anda.',
         steps: [
@@ -209,10 +209,10 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     'sign-pdf': {
-        title: 'Tanda Tangan PDF Online: Gambar, Ketik, Unggah | Merah Putih',
+        title: 'Tanda Tangan Berkas PDF: Gambar, Ketik, Unggah | Merah Putih',
         description:
             'Bubuhkan tanda tangan pada PDF dengan menggambar, mengetik nama, atau mengunggah gambar. Atur posisi di halaman mana pun. Gratis, tanpa upload.',
-        h1: 'Tanda Tangan PDF Online',
+        h1: 'Tanda Tangan Berkas PDF',
         intro:
             'Tanda Tangan PDF memungkinkan Anda menandatangani dokumen langsung di browser tanpa mencetak dan memindai. Buat tanda tangan dengan jari atau mouse, dengan mengetik nama dalam gaya tulisan tangan, atau dengan mengunggah gambar tanda tangan, lalu tempatkan di halaman mana pun.',
         steps: [
@@ -246,10 +246,10 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     rotate: {
-        title: 'Putar PDF Online: Putar Halaman Miring | Merah Putih',
+        title: 'Putar Berkas PDF: Putar Halaman Miring | Merah Putih',
         description:
             'Putar halaman PDF yang miring atau terbalik ke kiri atau kanan, per halaman atau sekaligus. Gratis, tanpa upload, dan hasilnya langsung diunduh.',
-        h1: 'Putar PDF Online',
+        h1: 'Putar Berkas PDF',
         intro:
             'Putar PDF memperbaiki halaman yang terbalik atau menghadap samping, biasanya akibat dokumen dipindai dengan orientasi yang salah. Anda dapat memutar satu halaman saja atau seluruh dokumen sekaligus, lalu menyimpan hasilnya sebagai PDF baru di perangkat Anda.',
         steps: [
@@ -283,10 +283,10 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     'delete-pages': {
-        title: 'Hapus Halaman PDF Online dengan Mudah | Merah Putih',
+        title: 'Hapus Halaman Berkas PDF dengan Mudah | Merah Putih',
         description:
             'Hapus halaman atau rentang halaman tertentu dari PDF, misalnya 2, 4-6, 9. Gratis, tanpa watermark, diproses di browser tanpa upload.',
-        h1: 'Hapus Halaman PDF Online',
+        h1: 'Hapus Halaman Berkas PDF',
         intro:
             'Hapus Halaman membuang halaman yang tidak Anda perlukan dari sebuah PDF, misalnya halaman kosong, lampiran lama, atau halaman yang memuat data pribadi yang tidak ingin dibagikan. Cukup ketik nomor halaman, lalu unduh PDF yang sudah bersih.',
         steps: [
@@ -323,7 +323,7 @@ const baseContentId: Record<string, ToolContent> = {
         title: 'Atur Halaman PDF: Urutkan dan Hapus Halaman | Merah Putih',
         description:
             'Susun ulang halaman PDF dengan seret dan lepas, dan hapus halaman yang tidak perlu. Lihat gambar mini tiap halaman. Gratis dan 100% di browser.',
-        h1: 'Atur Halaman PDF Online',
+        h1: 'Atur Halaman Berkas PDF',
         intro:
             'Atur Halaman menampilkan setiap halaman PDF sebagai gambar mini yang bisa Anda geser untuk mengubah urutan. Halaman yang tidak diperlukan dapat dihapus dengan satu ketukan. Cocok untuk merapikan dokumen hasil pindai yang urutannya kacau sebelum dikirim.',
         steps: [
@@ -394,10 +394,10 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     decrypt: {
-        title: 'Buka Kunci PDF Online: Hapus Password | Merah Putih',
+        title: 'Buka Kunci Berkas PDF: Hapus Password | Merah Putih',
         description:
             'Hapus proteksi password dari PDF yang Anda miliki dengan memasukkan passwordnya. Diproses di browser tanpa upload. Baca catatan hasil berupa gambar.',
-        h1: 'Buka Kunci PDF Online',
+        h1: 'Buka Kunci Berkas PDF',
         intro:
             'Buka Kunci PDF membuat versi dokumen tanpa password dari PDF yang terkunci, asalkan Anda mengetahui passwordnya. Dengan begitu Anda tidak perlu mengetik kata sandi setiap kali membuka berkas yang sering dipakai. Semua dilakukan di browser, dan tidak ada yang dikirim ke server.',
         steps: [
@@ -431,10 +431,10 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     'ocr-pdf': {
-        title: 'OCR PDF Online: PDF Scan Jadi Bisa Dicari | Merah Putih',
+        title: 'OCR Berkas PDF: PDF Scan Jadi Bisa Dicari | Merah Putih',
         description:
             'Ubah PDF hasil pindai menjadi PDF yang teksnya bisa dicari dan disalin, mendukung banyak bahasa termasuk Indonesia. Diproses di browser.',
-        h1: 'OCR PDF Online',
+        h1: 'OCR Berkas PDF',
         intro:
             'OCR PDF mengenali teks pada dokumen hasil pindai atau foto, lalu menghasilkan PDF yang teksnya dapat dicari dan disalin. Anda juga dapat mengunduh teks hasil pengenalan sebagai berkas .txt. Pengenalan teks berjalan di browser Anda, sehingga dokumen tidak diunggah.',
         steps: [
@@ -471,7 +471,7 @@ const baseContentId: Record<string, ToolContent> = {
         title: 'Ekstrak Halaman PDF Jadi File Terpisah | Merah Putih',
         description:
             'Ambil halaman tertentu dari PDF dan simpan sebagai berkas PDF terpisah dalam arsip ZIP. Gratis, tanpa upload, diproses di browser Anda.',
-        h1: 'Ekstrak Halaman PDF Online',
+        h1: 'Ekstrak Halaman Berkas PDF',
         intro:
             'Ekstrak Halaman mengambil halaman yang Anda tentukan dari sebuah PDF dan menyimpannya sebagai berkas PDF terpisah. Setiap halaman terpilih menjadi satu berkas, dan semuanya dikemas dalam satu arsip ZIP. Cocok untuk memisahkan lembar-lembar penting menjadi dokumen individual.',
         steps: [
@@ -505,7 +505,7 @@ const baseContentId: Record<string, ToolContent> = {
     },
 
     'add-page-numbers': {
-        title: 'Tambah Nomor Halaman PDF Online | Merah Putih',
+        title: 'Tambah Nomor Halaman Berkas PDF | Merah Putih',
         description:
             'Tambahkan nomor halaman ke PDF dengan posisi, format, ukuran, dan warna yang bisa diatur. Gratis, tanpa watermark, diproses di browser tanpa upload.',
         h1: 'Tambah Nomor Halaman PDF',
@@ -545,7 +545,7 @@ const baseContentId: Record<string, ToolContent> = {
         title: 'Edit Metadata PDF: Judul, Penulis, Kata Kunci | Merah Putih',
         description:
             'Ubah judul, penulis, subjek, kata kunci, dan aplikasi pembuat pada PDF. Gratis, tanpa upload, diproses langsung di browser Anda.',
-        h1: 'Edit Metadata PDF Online',
+        h1: 'Edit Metadata Berkas PDF',
         intro:
             'Edit Metadata mengubah informasi yang tersimpan di dalam PDF, seperti judul, penulis, subjek, kata kunci, dan aplikasi pembuat. Metadata dipakai oleh pembaca PDF, mesin pencari, dan sistem arsip untuk mengenali dokumen. Anda bisa merapikannya atau mengosongkan kolom yang tidak ingin dibagikan.',
         steps: [
@@ -578,10 +578,10 @@ const baseContentId: Record<string, ToolContent> = {
         related: ['encrypt', 'merge', 'compress', 'sign-pdf'],
     },
     'md-to-pdf': {
-        title: 'Markdown ke PDF Online Gratis, Tanpa Upload | Merah Putih',
+        title: 'Markdown ke Berkas PDF Gratis, Tanpa Upload | Merah Putih',
         description:
             'Ubah tulisan Markdown menjadi dokumen PDF rapi dengan pilihan ukuran A4 atau Letter, orientasi potret/lanskap, dan margin khusus. Gratis di browser.',
-        h1: 'Markdown ke PDF Online',
+        h1: 'Markdown ke Berkas PDF',
         intro:
             'Markdown ke PDF membantu Anda mengubah catatan teknis, dokumentasi proyek, atau draf artikel dalam format Markdown menjadi dokumen PDF siap cetak. Semua proses perenderan berjalan lokal di browser Anda tanpa mengirim isi tulisan ke server.',
         steps: [
@@ -613,10 +613,10 @@ const baseContentId: Record<string, ToolContent> = {
         related: ['txt-to-pdf', 'pdf-to-markdown', 'merge', 'compress'],
     },
     'scan-to-pdf': {
-        title: 'Pindai Dokumen ke PDF Online Gratis | Merah Putih',
+        title: 'Pindai Dokumen ke Berkas PDF Gratis | Merah Putih',
         description:
             'Ubah foto hasil pindai atau tangkapan kamera menjadi dokumen PDF langsung dari browser tanpa aplikasi tambahan dan tanpa upload ke server.',
-        h1: 'Pindai ke PDF Online',
+        h1: 'Pindai ke Berkas PDF',
         intro:
             'Pindai ke PDF memudahkan Anda mengubah foto dokumen kertas—seperti struk, surat keterangan, formulir, atau KTP—menjadi berkas PDF rapi. Di ponsel, pemilih berkas memungkinkan Anda langsung memotret memakai kamera atau mengambil foto dari galeri.',
         steps: [
@@ -648,10 +648,10 @@ const baseContentId: Record<string, ToolContent> = {
         related: ['image-to-pdf', 'jpg-to-pdf', 'compress', 'merge'],
     },
     'word-to-pdf': {
-        title: 'Word ke PDF Online Gratis (.docx) | Merah Putih',
+        title: 'Word ke Berkas PDF Gratis (.docx) | Merah Putih',
         description:
             'Ubah dokumen Microsoft Word (.docx) menjadi file PDF langsung di browser tanpa upload. Teks tetap bisa diseleksi, gratis, dan menjaga privasi.',
-        h1: 'Word ke PDF Online',
+        h1: 'Word ke Berkas PDF',
         intro:
             'Word ke PDF memungkinkan Anda mengonversi berkas Microsoft Word berformat .docx menjadi dokumen PDF portabel langsung di browser. Karena tidak ada file yang dikirim ke server, surat perjanjian, CV, maupun laporan internal Anda tetap terjaga kerahasiaannya.',
         steps: [

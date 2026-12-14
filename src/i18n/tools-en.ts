@@ -8,10 +8,10 @@ import * as wave2D from './content-w2-d.js';
 
 const baseContentEn: Record<string, ToolContent> = {
     merge: {
-        title: 'Merge PDF Online Free, No Upload | Merah Putih',
+        title: 'Merge PDF Files Free, No Upload | Merah Putih',
         description:
             'Combine several PDF files into one, reorder them, or pick only certain pages. Free, no watermark, and processed in your browser without uploading.',
-        h1: 'Merge PDF Online',
+        h1: 'Merge PDF Files',
         intro:
             'Merge PDF joins several PDF files into one tidy document, for example an ID scan, a diploma, and a cover letter that must be submitted as a single file. Everything runs inside your browser, so your files are never sent to a server.',
         steps: [
@@ -45,10 +45,10 @@ const baseContentEn: Record<string, ToolContent> = {
     },
 
     split: {
-        title: 'Split PDF Online: Extract Pages You Need | Merah Putih',
+        title: 'Split PDF Files: Extract Pages You Need | Merah Putih',
         description:
             'Split a PDF by page range, odd or even pages, or save every page as its own file in a ZIP. Free and 100% in your browser with no upload.',
-        h1: 'Split PDF Online',
+        h1: 'Split PDF Files',
         intro:
             'Split PDF pulls the pages you need out of a document and saves them as a new file. Use it to cut a chapter from a book, grab the signature page of a contract, or break a large document into parts that are easy to email.',
         steps: [
@@ -82,10 +82,10 @@ const baseContentEn: Record<string, ToolContent> = {
     },
 
     compress: {
-        title: 'Compress PDF Online: Reduce File Size | Merah Putih',
+        title: 'Compress PDF Files: Reduce File Size | Merah Putih',
         description:
             'Shrink a PDF for job portals, scholarship forms, or email. Four compression levels, processed in your browser with no upload and no watermark.',
-        h1: 'Compress PDF Online',
+        h1: 'Compress PDF Files',
         intro:
             'Compress PDF makes a file smaller so it fits an upload limit on an application portal or in an email. You choose the compression level and the method that suits your document, then compare the size before and after. Everything runs on your own device.',
         steps: [
@@ -156,10 +156,10 @@ const baseContentEn: Record<string, ToolContent> = {
     },
 
     'jpg-to-pdf': {
-        title: 'JPG to PDF Online: Combine Photos Into a PDF | Merah Putih',
+        title: 'JPG to PDF Files: Combine Photos Into a PDF | Merah Putih',
         description:
             'Turn one or many JPG photos into a single PDF. Handy for ID cards, diplomas, and application documents. Free, no upload, no watermark.',
-        h1: 'JPG to PDF Online',
+        h1: 'JPG to PDF Files',
         intro:
             'JPG to PDF combines one or more photos into a single PDF document. It is practical when you photograph paperwork with your phone camera and need to send it as a PDF, such as an ID card, a diploma, or a payment receipt. The conversion runs in your browser and your photos are not uploaded.',
         steps: [
@@ -193,10 +193,10 @@ const baseContentEn: Record<string, ToolContent> = {
     },
 
     'sign-pdf': {
-        title: 'Sign PDF Online: Draw, Type, or Upload | Merah Putih',
+        title: 'Sign PDF Files: Draw, Type, or Upload | Merah Putih',
         description:
             'Add your signature to a PDF by drawing, typing your name, or uploading an image. Place it on any page. Free, no upload, no watermark.',
-        h1: 'Sign PDF Online',
+        h1: 'Sign PDF Files',
         intro:
             'Sign PDF lets you sign a document right in your browser, with no printing and scanning. Create a signature with your finger or mouse, type your name in a handwriting style, or upload an image of your signature, then place it on any page.',
         steps: [
@@ -230,10 +230,10 @@ const baseContentEn: Record<string, ToolContent> = {
     },
 
     rotate: {
-        title: 'Rotate PDF Online: Fix Sideways Pages | Merah Putih',
+        title: 'Rotate PDF Files: Fix Sideways Pages | Merah Putih',
         description:
             'Rotate sideways or upside-down PDF pages left or right, one page at a time or all at once. Free, no upload, and your file downloads right away.',
-        h1: 'Rotate PDF Online',
+        h1: 'Rotate PDF Files',
         intro:
             'Rotate PDF fixes pages that are upside down or facing sideways, usually because a document was scanned in the wrong orientation. You can rotate a single page or the whole document at once, then save the result as a new PDF on your own device.',
         steps: [
@@ -378,10 +378,10 @@ const baseContentEn: Record<string, ToolContent> = {
     },
 
     decrypt: {
-        title: 'Unlock PDF Online: Remove the Password | Merah Putih',
+        title: 'Unlock PDF Files: Remove the Password | Merah Putih',
         description:
             'Remove password protection from a PDF you own by entering its password. Processed in your browser with no upload. Read the note about image-based output.',
-        h1: 'Unlock PDF Online',
+        h1: 'Unlock PDF Files',
         intro:
             'Unlock PDF creates a copy of a locked document without a password, as long as you know the password. That way you do not have to type it every time you open a file you use often. Everything is done in your browser and nothing is sent to a server.',
         steps: [
@@ -415,10 +415,10 @@ const baseContentEn: Record<string, ToolContent> = {
     },
 
     'ocr-pdf': {
-        title: 'OCR PDF Online: Make Scans Searchable | Merah Putih',
+        title: 'OCR PDF Files: Make Scans Searchable | Merah Putih',
         description:
             'Turn a scanned PDF into one whose text can be searched and copied, with support for many languages. Runs in your browser, so your file is never uploaded.',
-        h1: 'OCR PDF Online',
+        h1: 'OCR PDF Files',
         intro:
             'OCR PDF recognizes the text in scanned documents or photos and produces a PDF whose text can be searched and copied. You can also download the recognized text as a .txt file. Text recognition runs in your browser, so your document is not uploaded.',
         steps: [
@@ -489,7 +489,7 @@ const baseContentEn: Record<string, ToolContent> = {
     },
 
     'add-page-numbers': {
-        title: 'Add Page Numbers to PDF Online | Merah Putih',
+        title: 'Add Page Numbers to PDF Files | Merah Putih',
         description:
             'Add page numbers to a PDF and choose the position, format, size, and color. Free, no watermark, processed in your browser with no upload.',
         h1: 'Add Page Numbers to PDF',
@@ -562,10 +562,10 @@ const baseContentEn: Record<string, ToolContent> = {
         related: ['encrypt', 'merge', 'compress', 'sign-pdf'],
     },
     'md-to-pdf': {
-        title: 'Markdown to PDF Online Free, No Upload | Merah Putih',
+        title: 'Markdown to PDF Files Free, No Upload | Merah Putih',
         description:
             'Convert Markdown notes into a clean multi-page PDF with A4 or Letter size, portrait or landscape orientation, and custom margins right in your browser.',
-        h1: 'Markdown to PDF Online',
+        h1: 'Markdown to PDF Files',
         intro:
             'Markdown to PDF turns your technical notes, project documentation, or article drafts written in Markdown into a print-ready PDF document. All rendering happens locally inside your browser without sending your writing to any remote server.',
         steps: [
@@ -597,10 +597,10 @@ const baseContentEn: Record<string, ToolContent> = {
         related: ['txt-to-pdf', 'pdf-to-markdown', 'merge', 'compress'],
     },
     'scan-to-pdf': {
-        title: 'Scan to PDF Online Free, No Upload | Merah Putih',
+        title: 'Scan to PDF Files Free, No Upload | Merah Putih',
         description:
             'Turn camera photos or scanned document images into a PDF file directly in your browser. Fast, private, and free with no watermark or server upload.',
-        h1: 'Scan to PDF Online',
+        h1: 'Scan to PDF Files',
         intro:
             'Scan to PDF makes it simple to turn photos of paper documents—such as receipts, signed forms, letters, or ID cards—into a standard PDF file. On mobile devices, tapping the upload box lets you capture a photo directly with your camera or pick one from your gallery.',
         steps: [
@@ -632,10 +632,10 @@ const baseContentEn: Record<string, ToolContent> = {
         related: ['image-to-pdf', 'jpg-to-pdf', 'compress', 'merge'],
     },
     'word-to-pdf': {
-        title: 'Word to PDF Online Free (.docx), No Upload | Merah Putih',
+        title: 'Word to PDF Files Free (.docx), No Upload | Merah Putih',
         description:
             'Convert Microsoft Word (.docx) documents into selectable PDF files right in your browser. Free, fast, private, and requires no server upload.',
-        h1: 'Word to PDF Online',
+        h1: 'Word to PDF Files',
         intro:
             'Word to PDF converts Microsoft Word .docx documents into portable PDF files directly inside your browser. Because nothing is uploaded to a remote server, sensitive contracts, resumes, and internal reports stay strictly on your device.',
         steps: [

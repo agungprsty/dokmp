@@ -55,15 +55,43 @@ export const formatBytes = (bytes: any, decimals = 1) => {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
 };
 
-export const downloadFile = (blob: any, filename: any) => {
+import { saveResultHandoff } from '../lib/result-handoff.js';
+
+const triggerDownload = (blob: any, outName: string) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = filename;
+    a.download = outName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+};
+
+export const downloadFile = (blob: any, filename: any) => {
+    const outName = typeof filename === 'string' && !filename.startsWith('dokmp_')
+        ? `dokmp_${filename}`
+        : String(filename);
+
+    const onDownloadPage = typeof window !== 'undefined'
+        && (/^\/(id\/unduh|en\/download)\//.test(window.location.pathname));
+    const toolEl = typeof document !== 'undefined' ? document.getElementById('tool-interface') : null;
+
+    if (!onDownloadPage && toolEl && typeof indexedDB !== 'undefined') {
+        const targetUrl = document.documentElement.lang === 'en' ? '/en/download/' : '/id/unduh/';
+        saveResultHandoff({
+            blob,
+            filename: outName,
+            toolId: toolEl.dataset.toolId,
+            returnUrl: window.location.pathname,
+            createdAt: Date.now(),
+        })
+            .then(() => window.location.assign(targetUrl))
+            .catch(() => triggerDownload(blob, outName));
+        return;
+    }
+
+    triggerDownload(blob, outName);
 };
 
 export const readFileAsArrayBuffer = (file: any) => {

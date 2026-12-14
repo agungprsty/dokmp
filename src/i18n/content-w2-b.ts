@@ -7,7 +7,7 @@ export const contentId: Record<string, ToolContent> = {
         title: 'Gambar ke PDF: Gabung JPG, PNG, WebP & Atur Urutan | Merah Putih',
         description:
             'Gabungkan foto JPG, PNG, dan WebP dalam satu PDF, lalu atur urutannya dengan menarik gambar mini. Gratis, tanpa upload, diproses di browser Anda.',
-        h1: 'Gambar ke PDF Online',
+        h1: 'Gambar ke Berkas PDF',
         intro:
             'Gambar ke PDF adalah konverter serbaguna untuk menyatukan JPG, PNG, dan WebP dalam satu berkas PDF, bahkan ketika ketiga format itu tercampur. Berbeda dari konverter satu format, alat ini menampilkan gambar mini yang bisa Anda geser untuk menentukan urutan halaman sebelum PDF dibuat. Semua proses berjalan di browser, jadi gambar tidak dikirim ke server.',
         steps: [
@@ -41,10 +41,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'png-to-pdf': {
-        title: 'PNG ke PDF Online: Tangkapan Layar Jadi PDF | Merah Putih',
+        title: 'PNG ke Berkas PDF: Tangkapan Layar Jadi PDF | Merah Putih',
         description:
             'Ubah satu atau banyak gambar PNG menjadi satu PDF tanpa kompresi ulang. Cocok untuk tangkapan layar dan desain. Gratis, tanpa upload ke server.',
-        h1: 'PNG ke PDF Online',
+        h1: 'PNG ke Berkas PDF',
         intro:
             'PNG ke PDF mengubah satu atau beberapa gambar PNG menjadi satu berkas PDF, dengan setiap gambar menjadi satu halaman. PNG umum dipakai untuk tangkapan layar, infografik, dan desain berlatar transparan, sehingga alat ini nyaman untuk merapikannya menjadi dokumen. Konversi dilakukan di browser Anda dan berkas tidak diunggah.',
         steps: [
@@ -78,10 +78,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'webp-to-pdf': {
-        title: 'WebP ke PDF Online: Gambar dari Web Jadi PDF | Merah Putih',
+        title: 'WebP ke Berkas PDF: Gambar dari Web Jadi PDF | Merah Putih',
         description:
             'Ubah gambar WebP hasil unduhan dari situs web atau aplikasi menjadi satu berkas PDF. Gratis, tanpa upload, tanpa watermark, diproses di browser.',
-        h1: 'WebP ke PDF Online',
+        h1: 'WebP ke Berkas PDF',
         intro:
             'WebP ke PDF mengubah gambar berformat WebP, format yang kini banyak disajikan situs web dan toko daring, menjadi satu dokumen PDF. Masalahnya, banyak aplikasi kantor dan portal pendaftaran belum mau menerima WebP, sedangkan PDF diterima hampir di mana saja. Konversi berlangsung di browser Anda tanpa mengunggah gambar.',
         steps: [
@@ -115,10 +115,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'svg-to-pdf': {
-        title: 'SVG ke PDF Online: Logo & Ilustrasi Vektor Jadi PDF | Merah Putih',
+        title: 'SVG ke Berkas PDF: Logo & Ilustrasi Vektor Jadi PDF | Merah Putih',
         description:
             'Ubah logo atau ilustrasi SVG menjadi halaman PDF langsung di browser. Ketahui bahwa hasilnya dirender sebagai gambar piksel. Gratis, tanpa upload.',
-        h1: 'SVG ke PDF Online',
+        h1: 'SVG ke Berkas PDF',
         intro:
             'SVG ke PDF menaruh satu atau beberapa gambar vektor SVG, seperti logo, ikon, atau ilustrasi, ke halaman-halaman PDF. Perlu diketahui sejak awal bahwa alat ini merender SVG menjadi gambar piksel terlebih dulu, bukan menyalin garis vektornya. Seluruh proses terjadi di browser dan berkas tidak dikirim ke server.',
         steps: [
@@ -152,10 +152,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'bmp-to-pdf': {
-        title: 'BMP ke PDF Online: Perkecil Gambar Bitmap Jadi PDF | Merah Putih',
+        title: 'BMP ke Berkas PDF: Perkecil Gambar Bitmap Jadi PDF | Merah Putih',
         description:
             'Ubah gambar BMP berukuran besar menjadi PDF yang lebih ringkas. Cocok untuk hasil pindai lama dan gambar Paint. Gratis, tanpa upload, tanpa watermark.',
-        h1: 'BMP ke PDF Online',
+        h1: 'BMP ke Berkas PDF',
         intro:
             'BMP ke PDF mengubah satu atau beberapa gambar bitmap BMP menjadi satu berkas PDF. BMP adalah format lama yang menyimpan piksel hampir tanpa kompresi, sehingga berkasnya besar dan sering ditolak portal modern. Dengan alat ini, gambar BMP dari pemindai lama atau program Paint dibungkus menjadi PDF langsung di browser, tanpa diunggah.',
         steps: [
@@ -189,10 +189,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'heic-to-pdf': {
-        title: 'HEIC ke PDF Online: Foto iPhone Jadi PDF | Merah Putih',
+        title: 'HEIC ke Berkas PDF: Foto iPhone Jadi PDF | Merah Putih',
         description:
             'Ubah foto HEIC atau HEIF dari iPhone menjadi satu berkas PDF tanpa aplikasi tambahan. Gratis, tanpa upload, diproses langsung di browser Anda.',
-        h1: 'HEIC ke PDF Online',
+        h1: 'HEIC ke Berkas PDF',
         intro:
             'HEIC ke PDF mengubah foto berformat HEIC atau HEIF, format bawaan kamera iPhone, menjadi satu berkas PDF. Banyak portal dan komputer Windows belum bisa membuka HEIC, sehingga foto berkas dari iPhone sering ditolak saat diunggah. Konversi memakai pustaka heic2any di dalam browser, jadi foto Anda tidak dikirim ke server.',
         steps: [
@@ -226,10 +226,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'tiff-to-pdf': {
-        title: 'TIFF ke PDF Online: Pindaian Multi-Halaman Jadi PDF | Merah Putih',
+        title: 'TIFF ke Berkas PDF: Pindaian Multi-Halaman Jadi PDF | Merah Putih',
         description:
             'Ubah berkas TIFF satu atau banyak halaman, termasuk hasil pindai dan faks, menjadi PDF. Setiap halaman TIFF jadi satu halaman PDF. Tanpa upload.',
-        h1: 'TIFF ke PDF Online',
+        h1: 'TIFF ke Berkas PDF',
         intro:
             'TIFF ke PDF mengubah berkas TIFF menjadi dokumen PDF, termasuk TIFF multi-halaman yang biasa dihasilkan pemindai dan arsip faks. Setiap halaman di dalam TIFF diambil dan ditempatkan sebagai halaman PDF tersendiri, jadi satu berkas TIFF bisa menghasilkan banyak halaman. Pemrosesan dilakukan di browser tanpa mengunggah apa pun.',
         steps: [
@@ -263,10 +263,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     'txt-to-pdf': {
-        title: 'Teks ke PDF Online: Ketik atau Tempel, Pilih Font | Merah Putih',
+        title: 'Teks ke Berkas PDF: Ketik atau Tempel, Pilih Font | Merah Putih',
         description:
             'Ketik atau tempel teks, pilih font, ukuran, warna, dan kertas A4 atau Letter, lalu buat PDF multi-halaman. Gratis, tanpa upload, tanpa watermark.',
-        h1: 'Teks ke PDF Online',
+        h1: 'Teks ke Berkas PDF',
         intro:
             'Teks ke PDF membuat dokumen PDF dari teks yang Anda ketik atau tempel langsung di kotak isian, tanpa perlu membuka aplikasi pengolah kata. Anda bisa memilih jenis font, ukuran huruf, ukuran kertas, dan warna teks. Teks dipecah otomatis ke beberapa halaman dan seluruh proses terjadi di browser tanpa unggahan.',
         steps: [
@@ -306,7 +306,7 @@ export const contentEn: Record<string, ToolContent> = {
         title: 'Images to PDF: Combine JPG, PNG, WebP and Reorder | Merah Putih',
         description:
             "Combine JPG, PNG, and WebP images into one PDF and drag the thumbnails to set the page order. Free, no upload, runs entirely in your browser.",
-        h1: 'Images to PDF Online',
+        h1: 'Images to PDF Files',
         intro:
             "Images to PDF is the all-rounder among the converters: it accepts JPG, PNG, and WebP together and turns them into a single PDF. Unlike the single-format tools, it shows a thumbnail grid you can rearrange before anything is built. Everything runs in your browser, so your pictures never leave your device.",
         steps: [
@@ -340,10 +340,10 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'png-to-pdf': {
-        title: 'PNG to PDF Online: Screenshots and Graphics to PDF | Merah Putih',
+        title: 'PNG to PDF Files: Screenshots and Graphics to PDF | Merah Putih',
         description:
             'Turn one or many PNG images into a single PDF without recompressing them. Good for screenshots and graphics. Free, and nothing is uploaded.',
-        h1: 'PNG to PDF Online',
+        h1: 'PNG to PDF Files',
         intro:
             'PNG to PDF turns one or more PNG images into a single PDF, with each image on its own page. PNG is the usual format for screenshots, infographics, and graphics with see-through backgrounds, so this tool is handy for packaging them into one file. The conversion runs in your browser and the images are never uploaded.',
         steps: [
@@ -377,10 +377,10 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'webp-to-pdf': {
-        title: 'WebP to PDF Online: Turn Web Images Into a PDF | Merah Putih',
+        title: 'WebP to PDF Files: Turn Web Images Into a PDF | Merah Putih',
         description:
             'Convert WebP images saved from websites or apps into a single PDF file. Free, no upload, no watermark, and everything happens in your browser.',
-        h1: 'WebP to PDF Online',
+        h1: 'WebP to PDF Files',
         intro:
             'WebP to PDF converts images in the WebP format, now common on websites and online shops, into one PDF. The catch is that plenty of office programs and application forms still refuse WebP while accepting PDF almost anywhere. Conversion happens in your browser, and your images are not uploaded.',
         steps: [
@@ -414,10 +414,10 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'svg-to-pdf': {
-        title: 'SVG to PDF Online: Put Vector Logos in a PDF | Merah Putih',
+        title: 'SVG to PDF Files: Put Vector Logos in a PDF | Merah Putih',
         description:
             'Put SVG logos or illustrations onto PDF pages in your browser. Note that the SVG is rendered to a pixel image first. Free, with no upload.',
-        h1: 'SVG to PDF Online',
+        h1: 'SVG to PDF Files',
         intro:
             'SVG to PDF places one or more SVG graphics, such as logos, icons, or illustrations, onto PDF pages. One thing to know up front is that this tool renders each SVG into a pixel image first rather than copying its vector paths. Everything happens in your browser and the files are not sent anywhere.',
         steps: [
@@ -451,10 +451,10 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'bmp-to-pdf': {
-        title: 'BMP to PDF Online: Shrink Bitmap Files Into a PDF | Merah Putih',
+        title: 'BMP to PDF Files: Shrink Bitmap Files Into a PDF | Merah Putih',
         description:
             'Convert bulky BMP bitmaps, such as old scanner output or Paint files, into a more compact PDF. Free, no upload, no watermark, browser-only.',
-        h1: 'BMP to PDF Online',
+        h1: 'BMP to PDF Files',
         intro:
             'BMP to PDF converts one or more BMP bitmaps into a single PDF. BMP is an old format that stores pixels with little or no compression, so files are large and modern upload forms often reject them. This tool wraps BMP pictures from legacy scanners or Paint into a PDF right in your browser, with no upload.',
         steps: [
@@ -488,10 +488,10 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'heic-to-pdf': {
-        title: 'HEIC to PDF Online: iPhone Photos Into a PDF | Merah Putih',
+        title: 'HEIC to PDF Files: iPhone Photos Into a PDF | Merah Putih',
         description:
             'Convert HEIC or HEIF photos from an iPhone into one PDF with no extra app. Free, no upload, and the decoding happens right in your browser.',
-        h1: 'HEIC to PDF Online',
+        h1: 'HEIC to PDF Files',
         intro:
             'HEIC to PDF turns HEIC and HEIF photos, the default format on iPhone cameras, into a single PDF. Many websites and Windows machines still cannot open HEIC, so a photo of a form or receipt taken on an iPhone is often rejected on upload. The conversion uses the heic2any library inside your browser, so nothing is sent to a server.',
         steps: [
@@ -525,10 +525,10 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'tiff-to-pdf': {
-        title: 'TIFF to PDF Online: Multi-Page Scans Into One PDF | Merah Putih',
+        title: 'TIFF to PDF Files: Multi-Page Scans Into One PDF | Merah Putih',
         description:
             'Convert single or multi-page TIFF files, such as scans and fax archives, into a PDF. Every TIFF page becomes a PDF page. No upload needed.',
-        h1: 'TIFF to PDF Online',
+        h1: 'TIFF to PDF Files',
         intro:
             'TIFF to PDF converts TIFF files into PDF documents, including the multi-page TIFFs that scanners and fax archives commonly produce. Each page stored inside a TIFF is pulled out and placed on its own PDF page, so one file can yield many pages. Processing happens in your browser and nothing is uploaded.',
         steps: [
@@ -562,10 +562,10 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     'txt-to-pdf': {
-        title: 'Text to PDF Online: Type or Paste, Pick a Font | Merah Putih',
+        title: 'Text to PDF Files: Type or Paste, Pick a Font | Merah Putih',
         description:
             'Type or paste text, choose the font, size, color, and A4 or Letter paper, and get a multi-page PDF. Free, no upload, no watermark, in-browser.',
-        h1: 'Text to PDF Online',
+        h1: 'Text to PDF Files',
         intro:
             'Text to PDF builds a PDF from text you type or paste into the box, with no word processor needed. You can pick the font, the letter size, the paper size, and the text color. Long text flows onto extra pages automatically, and the whole thing runs in your browser with no upload.',
         steps: [

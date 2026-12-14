@@ -41,36 +41,36 @@ export const toolTemplates: Record<string, () => string> = {
     <p class="mb-6 text-gray-400">${t('Gabungkan seluruh berkas, atau pilih halaman tertentu untuk digabung menjadi dokumen baru.')}</p>
     ${createFileInputHTML({ multiple: true, showControls: true })} 
 
-    <div id="merge-options" class="hidden mt-6">
-        <div class="flex gap-2 p-1 rounded-lg bg-gray-900 border border-gray-700 mb-4">
-            <button id="file-mode-btn" class="flex-1 btn bg-indigo-600 text-white font-semibold py-2 rounded-md">${t('Mode Berkas')}</button>
-            <button id="page-mode-btn" class="flex-1 btn text-gray-300 font-semibold py-2 rounded-md">${t('Mode Halaman')}</button>
+    <div id="merge-options" class="hidden mt-5">
+        <div class="merge-mode-bar flex gap-1.5 p-1 rounded-xl bg-gray-900 border border-gray-700 mb-4">
+            <button id="file-mode-btn" class="flex-1 btn bg-indigo-600 text-white font-semibold py-2.5 rounded-lg text-sm">${t('Mode Berkas')}</button>
+            <button id="page-mode-btn" class="flex-1 btn text-gray-300 font-semibold py-2.5 rounded-lg text-sm">${t('Mode Halaman')}</button>
         </div>
 
         <div id="file-mode-panel">
-            <div class="p-3 bg-gray-900 rounded-lg border border-gray-700 mb-3">
-                <p class="text-sm text-gray-300"><strong class="text-white">${t('Cara kerja:')}</strong></p>
-                <ul class="list-disc list-inside text-xs text-gray-400 mt-1 space-y-1">
+            <details class="merge-guide p-3 bg-gray-900 rounded-xl border border-gray-700 mb-3">
+                <summary class="text-sm font-semibold text-white cursor-pointer">${t('Cara kerja:')}</summary>
+                <ul class="list-disc list-inside text-xs text-gray-400 mt-2 space-y-1">
                     <li>${t('Ketuk dan tarik ikon {icon} untuk mengubah urutan berkas.', { icon: '<i data-lucide="grip-vertical" class="inline-block w-3 h-3"></i>' })}</li>
                     <li>${t('Pada kolom "Halaman" di setiap berkas, Anda bisa menentukan rentang (mis. "1-3, 5") agar hanya halaman tersebut yang digabung.')}</li>
                     <li>${t('Kosongkan kolom "Halaman" untuk menyertakan semua halaman berkas tersebut.')}</li>
                 </ul>
-            </div>
-            <ul id="file-list" class="space-y-2"></ul>
+            </details>
+            <ul id="file-list" class="space-y-2.5"></ul>
         </div>
 
         <div id="page-mode-panel" class="hidden">
-             <div class="p-3 bg-gray-900 rounded-lg border border-gray-700 mb-3">
-                <p class="text-sm text-gray-300"><strong class="text-white">${t('Cara kerja:')}</strong></p>
-                 <ul class="list-disc list-inside text-xs text-gray-400 mt-1 space-y-1">
+             <details class="merge-guide p-3 bg-gray-900 rounded-xl border border-gray-700 mb-3">
+                <summary class="text-sm font-semibold text-white cursor-pointer">${t('Cara kerja:')}</summary>
+                 <ul class="list-disc list-inside text-xs text-gray-400 mt-2 space-y-1">
                     <li>${t('Semua halaman dari PDF yang Anda pilih ditampilkan di bawah.')}</li>
                     <li>${t('Tarik dan lepas gambar mini halaman untuk menyusun urutan yang Anda inginkan pada berkas baru.')}</li>
                 </ul>
-            </div>
-             <div id="page-merge-preview" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-4 p-4 bg-gray-900 rounded-lg border border-gray-700 min-h-[200px]"></div>
+            </details>
+             <div id="page-merge-preview" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 p-3 sm:p-4 bg-gray-900 rounded-xl border border-gray-700 min-h-[200px]"></div>
         </div>
         
-        <button id="process-btn" class="btn-gradient w-full mt-6" disabled>${t('Gabung PDF')}</button>
+        <button id="process-btn" class="btn-gradient w-full mt-5" disabled>${t('Gabung PDF')}</button>
     </div>
 `,
 

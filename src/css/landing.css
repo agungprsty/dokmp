@@ -1658,19 +1658,31 @@
     .site-footer {
       background-color: var(--white);
       border-top: 1px solid var(--border);
-      padding-block: 40px 28px;
+      padding-block: 28px 20px;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 16px;
+    }
+
+    .footer-grid > div:first-child {
+      grid-column: 1 / -1;
     }
 
     @media (min-width: 768px) {
+      .site-footer {
+        padding-block: 40px 28px;
+      }
+
       .footer-grid {
         grid-template-columns: 2fr 1fr 1fr;
         gap: 40px;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column: auto;
       }
     }
 
@@ -1693,8 +1705,8 @@
     }
 
     .footer-col-title {
-      margin: 0 0 10px;
-      font-size: 0.84rem;
+      margin: 0 0 8px;
+      font-size: 0.8rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1713,11 +1725,11 @@
     .footer-list button {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
-      padding: 0;
+      min-height: 36px;
+      padding: 4px 0;
       border: none;
       background: none;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
@@ -2029,43 +2041,89 @@ body.dmp svg { flex-shrink: 0; }
 }
 
 /* ==========================================================================
-   RUANG KERJA ALAT
-   UI setiap alat dibuat dengan kelas Tailwind bertema gelap. Variabel warna
-   di-remap di sini (tanpa menyentuh markup alat) menjadi navy + merah.
+   RUANG KERJA ALAT — Seragam untuk seluruh 57 alat (Warm Paper + White + Navy + Merah)
    ========================================================================== */
+.tool-page .tool-hero {
+  padding-block: 20px 8px;
+  text-align: center;
+}
+
+.tool-page .breadcrumb {
+  margin-bottom: 8px;
+}
+
+.tool-page .tool-hero h1 {
+  margin-bottom: 6px;
+  font-size: clamp(1.65rem, 5vw, 2.25rem);
+}
+
+.tool-page .tool-hero p {
+  margin-inline: auto;
+  max-width: 46rem;
+  font-size: 0.975rem;
+  line-height: 1.6;
+}
+
+.tool-page > .section {
+  padding-block: 10px 28px;
+}
+
+.tool-page .tool-article-wrap {
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+  padding-block: 28px 40px;
+}
+
+.tool-page .tool-article {
+  max-width: var(--container-max);
+}
+
+.tool-page .tool-article h2 {
+  margin: 24px 0 10px;
+  font-size: 1.25rem;
+}
+
+.tool-page .tool-article h2:first-child {
+  margin-top: 0;
+}
+
 body.dmp #tool-interface,
 body.dmp #loader-modal > div,
 body.dmp #alert-modal > div {
-  --color-gray-900: #13203a;
-  --color-gray-800: #1b2a4a;
-  --color-gray-700: #2a3d63;
-  --color-gray-600: #3d5380;
-  --color-indigo-300: #fca5a5;
-  --color-indigo-400: #f87171;
-  --color-indigo-500: #dc2626;
-  --color-indigo-600: #c81e1e;
-  --color-indigo-700: #a51818;
-  --color-indigo-900: #5c1212;
-  color: #e2e8f0;
+  --color-gray-900: #FAF8F3;
+  --color-gray-800: #FFFFFF;
+  --color-gray-700: #EDE9E0;
+  --color-gray-600: #D6D2C7;
+  --color-gray-500: #64748B;
+  --color-gray-400: #475569;
+  --color-gray-300: #334155;
+  --color-gray-200: #1B2A4A;
+  --color-indigo-300: #C81E1E;
+  --color-indigo-400: #C81E1E;
+  --color-indigo-500: #DC2626;
+  --color-indigo-600: #C81E1E;
+  --color-indigo-700: #A51818;
+  --color-indigo-900: #FEF2F2;
+  color: var(--navy);
 }
 
 .workspace {
   width: 100%;
-  max-width: 56rem;
+  max-width: 100%;
   margin-inline: auto;
   padding: 16px;
-  border-radius: var(--radius-lg);
-  background: var(--color-gray-800);
-  border: 1px solid var(--color-gray-700);
-  box-shadow: 0 20px 40px -20px rgba(27, 42, 74, 0.45);
+  border-radius: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px -16px rgba(27, 42, 74, 0.12);
 }
 
 @media (min-width: 640px) {
-  .workspace { padding: 24px; }
+  .workspace { padding: 22px; }
 }
 
 @media (min-width: 768px) {
-  .workspace { padding: 32px; }
+  .workspace { padding: 26px; }
 }
 
 .workspace-back {
@@ -2073,13 +2131,259 @@ body.dmp #alert-modal > div {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   font-weight: 700;
-  color: #fca5a5;
+  color: var(--muted);
   cursor: pointer;
 }
 
-.workspace-back:hover { color: #fff; }
+.workspace-back:hover { color: var(--red); }
+
+body.dmp .tool-page #tool-interface .workspace-back,
+body.dmp .tool-page #tool-interface #tool-content > h2,
+body.dmp .tool-page #tool-interface #tool-content > p {
+  display: none;
+}
+
+/* Penyesuaian kontras teks & kontrol Tailwind lama di tema terang */
+body.dmp #tool-interface .text-white,
+body.dmp #loader-modal .text-white,
+body.dmp #alert-modal .text-white {
+  color: var(--navy);
+}
+
+body.dmp #tool-interface :is(button, a, .btn, [class*="bg-indigo-"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-blue-"], [class*="bg-yellow-"], .btn-gradient).text-white,
+body.dmp #tool-interface :is(button, a, .btn, [class*="bg-indigo-"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-blue-"], [class*="bg-yellow-"], .btn-gradient) .text-white,
+body.dmp #alert-modal button.text-white {
+  color: var(--white);
+}
+
+body.dmp #tool-interface :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]), select, textarea) {
+  background-color: var(--white);
+  border: 1px solid var(--border-strong);
+  color: var(--navy);
+}
+
+body.dmp #tool-interface :is(input, select, textarea)::placeholder {
+  color: var(--subtle);
+}
+
+body.dmp #tool-interface :is(input:not([type="file"]), select, textarea):focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px var(--red-tint);
+}
+
+/* Drop-zone seragam untuk seluruh alat */
+body.dmp #tool-interface #drop-zone,
+body.dmp #tool-interface #file-input-wrapper > div:first-child {
+  height: auto;
+  min-height: 196px;
+  padding: 28px 16px;
+  background-color: #FAF8F3;
+  border: 2px dashed var(--border-strong);
+  border-radius: 16px;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+body.dmp #tool-interface #drop-zone:hover,
+body.dmp #tool-interface #drop-zone:focus-within,
+body.dmp #tool-interface #file-input-wrapper > div:first-child:hover,
+body.dmp #tool-interface #file-input-wrapper > div:first-child:focus-within {
+  background-color: #FEF7F7;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px var(--red-tint);
+}
+
+body.dmp #tool-interface #drop-zone > div,
+body.dmp #tool-interface #file-input-wrapper > div:first-child > div {
+  padding: 0;
+}
+
+body.dmp #tool-interface #drop-zone svg[data-lucide],
+body.dmp #tool-interface #file-input-wrapper > div:first-child svg[data-lucide] {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background-color: var(--red-tint);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+}
+
+body.dmp #tool-interface #drop-zone p,
+body.dmp #tool-interface #file-input-wrapper > div:first-child p {
+  margin: 2px 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+body.dmp #tool-interface #drop-zone p span,
+body.dmp #tool-interface #file-input-wrapper > div:first-child p span {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  padding: 11px 24px;
+  border-radius: 12px;
+  background-color: var(--red);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -6px rgba(200, 30, 30, 0.45);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+body.dmp #tool-interface #drop-zone:hover p span,
+body.dmp #tool-interface #file-input-wrapper > div:first-child:hover p span {
+  background-color: var(--red-hover);
+  transform: translateY(-1px);
+}
+
+/* Kontrol multi-file & tombol aksi utama */
+body.dmp #tool-interface #file-controls {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.dmp #tool-interface #add-more-btn {
+  flex: 1 1 140px;
+  justify-content: center;
+  min-height: 44px;
+  background-color: var(--paper);
+  border: 1px solid var(--border-strong);
+  color: var(--navy);
+  border-radius: 12px;
+  font-size: 0.875rem;
+}
+
+body.dmp #tool-interface #add-more-btn:hover {
+  background-color: var(--paper-dark);
+  border-color: var(--navy);
+}
+
+body.dmp #tool-interface #clear-files-btn {
+  flex: 1 1 140px;
+  justify-content: center;
+  min-height: 44px;
+  background-color: var(--red-tint);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  border-radius: 12px;
+  font-size: 0.875rem;
+}
+
+body.dmp #tool-interface #clear-files-btn:hover {
+  background-color: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+body.dmp #tool-interface #process-btn,
+body.dmp #tool-interface .btn-gradient {
+  min-height: 48px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+body.dmp #tool-interface #process-btn:disabled,
+body.dmp #tool-interface button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Segmented bar, daftar berkas, & thumbnail (merge & alat halaman lainnya) */
+body.dmp #tool-interface .merge-mode-bar {
+  background-color: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+body.dmp #tool-interface .merge-mode-bar button {
+  min-height: 42px;
+  border-radius: 9px;
+  font-weight: 700;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+body.dmp #tool-interface .merge-mode-bar button.bg-indigo-600 {
+  background-color: var(--white);
+  color: var(--navy);
+  box-shadow: 0 2px 8px -2px rgba(27, 42, 74, 0.14);
+}
+
+body.dmp #tool-interface .merge-mode-bar button:not(.bg-indigo-600) {
+  background-color: transparent;
+  color: var(--muted);
+}
+
+body.dmp #tool-interface .merge-guide {
+  background-color: #FAF8F3;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+body.dmp #tool-interface .merge-guide summary { color: var(--navy); }
+body.dmp #tool-interface .merge-guide ul { color: var(--muted); }
+
+body.dmp #tool-interface #file-list li {
+  background-color: #FAF8F3;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+body.dmp #tool-interface #file-list li:hover {
+  border-color: rgba(200, 30, 30, 0.35);
+  box-shadow: 0 6px 18px -8px rgba(27, 42, 74, 0.10);
+}
+
+body.dmp #tool-interface #file-list li span {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.925rem;
+}
+
+body.dmp #tool-interface #file-list .drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 8px;
+  color: var(--muted);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+}
+
+body.dmp #tool-interface #file-list .drag-handle:hover {
+  color: var(--red);
+  border-color: var(--red-border);
+}
+
+body.dmp #tool-interface #page-merge-preview,
+body.dmp #tool-interface #page-grid {
+  background-color: #FAF8F3;
+  border: 1px solid var(--border);
+}
+
+body.dmp #tool-interface .page-thumbnail {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+body.dmp #tool-interface .page-thumbnail:hover { border-color: var(--red); }
+body.dmp #tool-interface .page-thumbnail .bg-indigo-600 { background-color: var(--red); color: var(--white); }
+body.dmp #tool-interface .page-thumbnail p { color: var(--muted); }
 
 /* Warna indigo yang ditulis langsung (bukan lewat Tailwind) di styles.css, dipakai bersama halaman lain. */
 body.dmp .btn-gradient { background-image: linear-gradient(to bottom, #dc2626, #c81e1e); }
@@ -2194,3 +2498,230 @@ a.tool-card { color: inherit; text-decoration: none; }
 
 /* Kontras minimum 4.5:1 untuk teks kecil */
 .breadcrumb { color: var(--muted); }
+
+/* Halaman download hasil gabungan (/id/unduh/, /en/download/) */
+.download-card {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 24px 18px;
+  text-align: center;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px -16px rgba(27, 42, 74, 0.12);
+}
+
+@media (min-width: 640px) {
+  .download-card { padding: 32px; }
+}
+
+.download-badge {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background-color: var(--red-tint);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+}
+
+.download-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.download-sub {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.download-file-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background-color: #FAF8F3;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.download-filename {
+  font-weight: 700;
+  color: var(--navy);
+  word-break: break-all;
+}
+
+.download-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.download-primary-btn {
+  width: 100%;
+  min-height: 50px;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.download-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.download-actions-grid .dmp-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.875rem;
+  padding: 8px 14px;
+  gap: 8px;
+}
+
+.download-cloud-label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .download-cloud-label {
+    display: inline;
+  }
+}
+
+.download-status {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: #FAF8F3;
+  border: 1px solid var(--border);
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.download-back-wrap {
+  margin: 20px 0 0;
+}
+
+.download-back-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.download-back-link:hover {
+  color: var(--red);
+}
+
+.download-continue {
+  margin-top: 32px;
+}
+
+.download-section-title {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-align: center;
+}
+
+.download-continue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .download-continue-grid {
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .download-continue-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.download-continue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms var(--ease), box-shadow 160ms ease;
+}
+
+@media (min-width: 640px) {
+  .download-continue-card {
+    padding: 16px;
+  }
+}
+
+.download-continue-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--red);
+  box-shadow: 0 10px 24px -10px rgba(27, 42, 74, 0.12);
+}
+
+.download-continue-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.download-continue-desc {
+  font-size: 0.825rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.download-secure-section {
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.download-secure-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .download-secure-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.download-secure-card {
+  padding: 20px;
+  background-color: #FAF8F3;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.download-secure-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.download-secure-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.55;
+}

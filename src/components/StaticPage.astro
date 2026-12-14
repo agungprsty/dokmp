@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ToolHeader from './ToolHeader.astro';
+import Header from './Header.astro';
 import Footer from './Footer.astro';
 import type { Locale } from '../tools/registry.js';
 
@@ -17,7 +17,7 @@ const other: Locale = locale === 'id' ? 'en' : 'id';
 const alternates = altPath ? { [locale]: path, [other]: altPath } : { [locale]: path };
 ---
 <Base title={title} description={description} locale={locale} path={path} alternates={alternates}>
-    <ToolHeader locale={locale} altHref={altPath ?? `/${other}/`} />
+    <Header locale={locale} altHref={altPath ?? `/${other}/`} />
     <main id="top" class="page-main">
         <slot />
     </main>

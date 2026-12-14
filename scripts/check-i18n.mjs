@@ -42,7 +42,11 @@ try {
   const xml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
   for (const l of locs) if (!info.has(l)) errors.push(`sitemap: ${l} is not a built page`);
-  for (const p of info.keys()) if (!locs.includes(p)) errors.push(`sitemap: ${p} is missing`);
+  for (const p of info.keys()) {
+    if (!locs.includes(p) && !info.get(p).html.includes('<meta name="robots" content="noindex"')) {
+      errors.push(`sitemap: ${p} is missing`);
+    }
+  }
   if (new Set(locs).size !== locs.length) errors.push('sitemap: duplicate <loc>');
   if (!readFileSync(join(DIST, 'robots.txt'), 'utf8').includes('sitemap.xml')) errors.push('robots.txt does not reference the sitemap');
 } catch (e) { errors.push('sitemap/robots check failed: ' + e.message); }

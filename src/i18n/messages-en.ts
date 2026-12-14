@@ -401,6 +401,7 @@ export const messagesEn: Record<string, string> = {
     "Pilih PDF untuk melihat properti internalnya, seperti judul, penulis, dan tanggal dibuat.": "Choose a PDF to see its internal properties, such as title, author, and creation date.",
     "Pilih PDF untuk membuat versi baru yang dilindungi password.": "Choose a PDF to create a new, password-protected version.",
     "Pilih PDF untuk memotong satu atau beberapa halaman secara visual. Alat ini menyediakan pratinjau langsung dan dua mode pemotongan.": "Choose a PDF to crop one or more pages visually. This tool offers a live preview and two cropping modes.",
+    "Pilih minimal 2 berkas PDF untuk digabungkan.": "Select at least 2 PDF files to merge.",
     "Pilih PDF untuk mengisi kolom formulir yang ada. Tampilan PDF di sebelah kanan akan ikut diperbarui saat Anda mengetik.": "Choose a PDF to fill in its existing form fields. The PDF view on the right updates as you type.",
     "Pilih PDF yang terkunci dan masukkan passwordnya untuk membuat versi tanpa kunci.": "Choose a locked PDF and enter its password to create an unlocked version.",
     "Pilih Warna Latar": "Choose Background Color",

@@ -299,10 +299,10 @@ export const contentId: Record<string, ToolContent> = {
     },
 
     flatten: {
-        title: 'Ratakan PDF Online: Kunci Isian Formulir | Merah Putih',
+        title: 'Ratakan Berkas PDF: Kunci Isian Formulir | Merah Putih',
         description:
             'Ratakan kolom formulir PDF agar isiannya menjadi bagian halaman dan tidak bisa diedit lagi. Diproses di browser Anda tanpa mengunggah berkas.',
-        h1: 'Ratakan PDF Online',
+        h1: 'Ratakan Berkas PDF',
         intro:
             'Ratakan PDF mengubah kolom formulir interaktif menjadi bagian tetap dari halaman, sehingga isiannya tidak bisa diubah lagi di pengisi formulir. Langkah ini lazim dilakukan setelah formulir selesai diisi dan siap dikirim. Prosesnya berjalan di browser Anda.',
         steps: [
@@ -671,10 +671,10 @@ export const contentEn: Record<string, ToolContent> = {
     },
 
     flatten: {
-        title: 'Flatten PDF Online: Lock Filled-In Form Fields | Merah Putih',
+        title: 'Flatten PDF Files: Lock Filled-In Form Fields | Merah Putih',
         description:
             'Flatten PDF form fields so what was typed becomes part of the page and can no longer be edited. Runs in your browser; your file is never uploaded.',
-        h1: 'Flatten PDF Online',
+        h1: 'Flatten PDF Files',
         intro:
             'Flatten PDF turns interactive form fields into a fixed part of the page, so the entries can no longer be changed in a form filler. It is a common last step once a form is completed and ready to send. Everything runs in your browser.',
         steps: [

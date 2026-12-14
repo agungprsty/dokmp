@@ -244,7 +244,7 @@ async function handleSinglePdfUpload(toolId, file) {
 async function handleMultiFileUpload(toolId) {
     const processBtn = document.getElementById('process-btn');
     if (processBtn) {
-        (processBtn as HTMLButtonElement).disabled = false;
+        (processBtn as HTMLButtonElement).disabled = (toolId === 'merge' || toolId === 'alternate-merge') ? state.files.length < 2 : false;
         const logic = await loadToolLogic(toolId);
         if (logic?.process) processBtn.onclick = () => logic.process!();
     }

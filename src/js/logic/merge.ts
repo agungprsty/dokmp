@@ -1,6 +1,7 @@
 import { t } from '../../i18n/runtime.js';
 import { showLoader, hideLoader, showAlert } from '../ui.ts';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.ts';
+import { saveResultHandoff } from '../lib/result-handoff.js';
 import { state } from '../state.ts';
 
 import { PDFDocument as PDFLibDocument } from 'pdf-lib';
@@ -191,6 +192,11 @@ async function renderPageMergeThumbnails() {
 }
 
 export async function merge() {
+    if (state.files.length < 2) {
+        showAlert(t('Berkas Kurang'), t('Pilih minimal 2 berkas PDF untuk digabungkan.'));
+        return;
+    }
+
     showLoader(t('Menggabungkan PDF...'));
     try {
         const newPdfDoc = await PDFLibDocument.create();
@@ -239,8 +245,23 @@ export async function merge() {
         }
 
         const mergedPdfBytes = await newPdfDoc.save();
-        downloadFile(new Blob([new Uint8Array(mergedPdfBytes)], { type: 'application/pdf' }), 'merged.pdf');
-        showAlert(t('Berhasil'), t('PDF berhasil digabungkan!'));
+        const blob = new Blob([new Uint8Array(mergedPdfBytes)], { type: 'application/pdf' });
+        const filename = 'dokmp_merged.pdf';
+        const targetUrl = document.documentElement.lang === 'en' ? '/en/download/' : '/id/unduh/';
+        try {
+            await saveResultHandoff({
+                blob,
+                filename,
+                pageCount: newPdfDoc.getPageCount(),
+                toolId: 'merge',
+                returnUrl: window.location.pathname,
+                createdAt: Date.now(),
+            });
+            window.location.assign(targetUrl);
+        } catch {
+            downloadFile(blob, filename);
+            showAlert(t('Berhasil'), t('PDF berhasil digabungkan!'));
+        }
 
     } catch (e) {
         console.error('Merge error:', e);
@@ -253,7 +274,7 @@ export async function merge() {
 export async function setupMergeTool() {
     document.getElementById('merge-options').classList.remove('hidden');
     // @ts-expect-error TS(2339) FIXME: Property 'disabled' does not exist on type 'HTMLEl... Remove this comment to see the full error message
-    document.getElementById('process-btn').disabled = false;
+    document.getElementById('process-btn').disabled = state.files.length < 2;
 
     const wasInPageMode = mergeState.activeMode === 'page';
 

@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { localizeTool, toolPath, tools, type Locale, type Tool } from '../tools/registry.js';
+import { toolContentId } from '../i18n/tools-id.js';
+import { toolContentEn } from '../i18n/tools-en.js';
+
+const { locale } = Astro.props as { locale: Locale };
+const isEn = locale === 'en';
+const path = isEn ? '/en/download/' : '/id/unduh/';
+const altHref = isEn ? '/id/unduh/' : '/en/download/';
+
+const NEXT_IDS = ['compress', 'split', 'sign-pdf', 'add-page-numbers', 'encrypt', 'rotate'];
+const nextTools = NEXT_IDS
+    .map(id => tools.find(t => t.id === id))
+    .filter((t): t is Tool => Boolean(t && toolPath(t, locale)))
+    .map(t => localizeTool(t, locale));
+
+const contentMap = isEn ? toolContentEn : toolContentId;
+const toolNamesById = Object.fromEntries(
+    tools.map(t => [t.id, localizeTool(t, locale).name]),
+);
+const relatedByTool = Object.fromEntries(
+    Object.entries(contentMap).map(([id, c]) => [
+        id,
+        c.related
+            .map(rid => tools.find(t => t.id === rid))
+            .filter((t): t is Tool => Boolean(t && toolPath(t, locale)))
+            .slice(0, 6)
+            .map(t => {
+                const lt = localizeTool(t, locale);
+                return { name: lt.name, subtitle: lt.subtitle, href: toolPath(lt, locale)! };
+            }),
+    ]),
+);
+
+const copy = isEn
+    ? {
+        title: 'Download Merged PDF — Dokumen Merah Putih',
+        description: 'Your merged PDF is downloading automatically, or save it to Google Drive or Dropbox.',
+        heading: 'Your PDF is ready!',
+        downloadBtn: 'Download PDF Again',
+        downloadedMsg: 'Download started.',
+        gdrive: 'Save to Google Drive',
+        gdriveHint: 'File downloaded to your device — drop it into the Google Drive tab that just opened.',
+        dropbox: 'Save to Dropbox',
+        dropboxHint: 'File downloaded to your device — drop it into the Dropbox tab that just opened.',
+        pagesLabel: 'pages',
+        backTemplate: 'Back to {name}',
+        backFallback: 'Back to tool',
+        emptyTitle: 'No processed file ready yet',
+        emptySub: 'Select a tool and process your file first to get your download.',
+        emptyCta: 'Explore All Tools',
+        continueTitle: 'Continue to...',
+        secureTitle: 'Secure. Private. In your control.',
+        secureSub: 'Your files never leave your device.',
+        secureItems: [
+            { title: '100% Browser Processing', body: 'Merging runs locally on your device using WebAssembly and JavaScript — zero server uploads.' },
+            { title: 'Zero Data Retention', body: 'Nothing is stored on external servers. Once you close this tab, temporary data is gone.' },
+            { title: 'Full Control', body: 'No accounts, no watermarks, and no daily limits on how many documents you process.' },
+        ],
+    }
+    : {
+        title: 'Unduh PDF Gabungan — Dokumen Merah Putih',
+        description: 'Berkas PDF gabungan diunduh otomatis, atau simpan langsung ke Google Drive dan Dropbox.',
+        heading: 'PDF Anda sudah siap!',
+        downloadBtn: 'Unduh PDF Lagi',
+        downloadedMsg: 'Unduhan dimulai.',
+        gdrive: 'Simpan ke Google Drive',
+        gdriveHint: 'Berkas diunduh ke perangkat Anda — tarik ke tab Google Drive yang baru dibuka untuk menyimpan.',
+        dropbox: 'Simpan ke Dropbox',
+        dropboxHint: 'Berkas diunduh ke perangkat Anda — tarik ke tab Dropbox yang baru dibuka untuk menyimpan.',
+        pagesLabel: 'halaman',
+        backTemplate: 'Kembali ke {name}',
+        backFallback: 'Kembali ke alat',
+        emptyTitle: 'Belum ada berkas siap unduh',
+        emptySub: 'Pilih alat dan proses berkas terlebih dahulu untuk mendapatkan hasil unduhan.',
+        emptyCta: 'Lihat Semua Alat',
+        continueTitle: 'Lanjutkan ke...',
+        secureTitle: 'Aman. Privat. Dalam kendali Anda.',
+        secureSub: 'Berkas Anda tidak pernah meninggalkan perangkat Anda.',
+        secureItems: [
+            { title: '100% Diproses di Browser', body: 'Penggabungan berjalan lokal di perangkat Anda tanpa mengunggah dokumen ke server mana pun.' },
+            { title: 'Tanpa Penyimpanan Server', body: 'Tidak ada salinan dokumen di server eksternal. Data sementara hanya ada di browser Anda.' },
+            { title: 'Kendali Penuh', body: 'Tanpa login, tanpa watermark, dan tanpa batas harian untuk menggabungkan dokumen.' },
+        ],
+    };
+---
+<Base title={copy.title} description={copy.description} locale={locale} path={path} alternates={{ id: '/id/unduh/', en: '/en/download/' }} noindex>
+    <Header locale={locale} altHref={altHref} />
+
+    <main id="top" class="page-main">
+        <section class="section">
+            <div class="dmp-container">
+                <div id="download-ready" class="download-card hidden">
+                    <div class="download-badge" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    </div>
+                    <h1 class="download-title">{copy.heading}</h1>
+
+                    <div class="download-file-box">
+                        <span id="download-filename" class="download-filename">dokmp_merged.pdf</span>
+                        <span id="download-meta" class="download-meta mono" data-pages-label={copy.pagesLabel}></span>
+                    </div>
+
+                    <button type="button" id="download-btn" class="dmp-btn dmp-btn-primary download-primary-btn" data-done-msg={copy.downloadedMsg}>
+                        {copy.downloadBtn}
+                    </button>
+
+                    <div class="download-actions-grid">
+                        <button type="button" id="gdrive-btn" class="dmp-btn dmp-btn-secondary download-cloud-btn" aria-label={copy.gdrive} title={copy.gdrive} data-hint={copy.gdriveHint}>
+                            <svg width="22" height="22" viewBox="0 0 87.3 78" aria-hidden="true">
+                                <path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8H0c0 1.55.4 3.1 1.2 4.5l5.4 9.35z" fill="#0066DA"/>
+                                <path d="M43.65 25L29.9 1.2c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5l16.15-28z" fill="#00AC47"/>
+                                <path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.5 7.9 12.3z" fill="#EA4335"/>
+                                <path d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2L43.65 25z" fill="#00832D"/>
+                                <path d="M59.8 53H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2L59.8 53z" fill="#2684FC"/>
+                                <path d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 53h27.45c0-1.55-.4-3.1-1.2-4.5L73.4 26.5z" fill="#FFBA00"/>
+                            </svg>
+                            <span class="download-cloud-label">{copy.gdrive}</span>
+                        </button>
+                        <button type="button" id="dropbox-btn" class="dmp-btn dmp-btn-secondary download-cloud-btn" aria-label={copy.dropbox} title={copy.dropbox} data-hint={copy.dropboxHint}>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0061FF" aria-hidden="true">
+                                <path d="M6.5 3L1 6.5 6.5 10 12 6.5 6.5 3zm11 0L12 6.5 17.5 10 23 6.5 17.5 3zM1 13.5L6.5 17 12 13.5 6.5 10 1 13.5zm16.5-3.5L12 13.5 17.5 17 23 13.5 17.5 10zM6.5 18.2L12 21.5l5.5-3.3L12 14.9 6.5 18.2z"/>
+                            </svg>
+                            <span class="download-cloud-label">{copy.dropbox}</span>
+                        </button>
+                    </div>
+
+                    <p id="download-status" class="download-status hidden" role="status"></p>
+
+                    <p class="download-back-wrap">
+                        <a id="back-tool-btn" href={`/${locale}/#tools`} class="download-back-link" data-back-template={copy.backTemplate} data-tool-names={JSON.stringify(toolNamesById)}>&larr; {copy.backFallback}</a>
+                    </p>
+                </div>
+
+                <div id="download-empty" class="download-card hidden">
+                    <h1 class="download-title">{copy.emptyTitle}</h1>
+                    <p class="download-sub">{copy.emptySub}</p>
+                    <a href={`/${locale}/#tools`} class="dmp-btn dmp-btn-primary">{copy.emptyCta}</a>
+                </div>
+
+                <div id="download-continue" class="download-continue hidden" data-related={JSON.stringify(relatedByTool)}>
+                    <h2 class="download-section-title">{copy.continueTitle}</h2>
+                    <div class="download-continue-grid">
+                        {nextTools.map(t => (
+                            <a href={toolPath(t, locale)} class="download-continue-card">
+                                <span class="download-continue-name">{t.name}</span>
+                                <span class="download-continue-desc">{t.subtitle}</span>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section download-secure-section">
+            <div class="dmp-container">
+                <div class="section-header is-centered">
+                    <h2 class="section-title">{copy.secureTitle}</h2>
+                    <p class="section-subtitle">{copy.secureSub}</p>
+                </div>
+                <div class="download-secure-grid">
+                    {copy.secureItems.map(item => (
+                        <article class="download-secure-card">
+                            <h3>{item.title}</h3>
+                            <p>{item.body}</p>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <Footer locale={locale} />
+
+    <script>
+        import '../js/download-page.ts';
+    </script>
+</Base>

@@ -116,8 +116,8 @@ const toolHref = (x: Tool) => toolPath(x, locale) ?? `${home}#tools`;
             ))}
         </div>
         <nav class="mobile-drawer-nav" aria-label={t.drawer.navLabel}>
-            <a href="#privacy">{t.drawer.privacy} <span style="color: var(--subtle);">&rarr;</span></a>
-            <a href="#faq">{t.drawer.faq} <span style="color: var(--subtle);">&rarr;</span></a>
+            <a href={`${home}#privacy`}>{t.drawer.privacy} <span style="color: var(--subtle);">&rarr;</span></a>
+            <a href={`${home}#faq`}>{t.drawer.faq} <span style="color: var(--subtle);">&rarr;</span></a>
         </nav>
         <div class="mobile-drawer-settings">
             <label class="setting-row" for="mobile-toggle-compact">
@@ -131,3 +131,7 @@ const toolHref = (x: Tool) => toolPath(x, locale) ?? `${home}#tools`;
         </div>
     </div>
 </header>
+
+<script>
+    import '../js/header.ts';
+</script>
