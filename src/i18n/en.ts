@@ -6,7 +6,7 @@ export const en: Dict = {
     locale: 'en_US',
     siteName: 'Dokumen Merah Putih',
     home: {
-        title: 'Free PDF Tools That Run 100% in Your Browser | Merah Putih',
+        title: 'Dokumen Merah Putih — Free PDF Tools 100% in Your Browser',
         description:
             'Dokumen Merah Putih is a full PDF toolkit built around your privacy. Merge, compress, sign, OCR and more, entirely in your browser with no upload to any server.',
     },

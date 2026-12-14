@@ -21,6 +21,14 @@ const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: t.siteName, url: new URL(path, Astro.site).href, inLanguage: t.lang },
     {
         '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: t.siteName,
+        url: new URL(path, Astro.site).href,
+        logo: new URL('/images/icon-512.png', Astro.site).href,
+        email: 'agungprsty423@gmail.com',
+    },
+    {
+        '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: t.faq.items.map(i => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
     },
