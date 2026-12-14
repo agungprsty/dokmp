@@ -1,0 +1,39 @@
+---
+import StaticPage from '../../components/StaticPage.astro';
+---
+<StaticPage locale="en" title={"Privacy Policy — Dokumen Merah Putih"} description={"Dokumen Merah Putih privacy policy: your files are processed locally in your browser and are never uploaded to any server."} path="/en/privacy/" altPath="/id/privasi/">
+    <section class="section">
+      <div class="dmp-container">
+        <div class="section-header is-centered">
+          <h1 class="section-title">Privacy Policy</h1>
+          <p class="section-subtitle">Last updated: December 12, 2026</p>
+        </div>
+        <div class="prose page-narrow">
+          <h2>1. Our Privacy Commitment</h2>
+          <p>Dokumen Merah Putih (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a privacy-focused service. Our principle is simple: <strong>your files belong to you</strong>. We do not and cannot see, access, store or share your documents. All PDF processing happens on your own computer or phone, inside the browser (client-side).</p>
+          <h3>1.1 The Client-Side Principle</h3>
+          <p>Unlike other online PDF services, Dokumen Merah Putih does not upload your files to a server for processing. The tools you use are powered by JavaScript and WebAssembly libraries that run directly on your device, so your data never leaves it.</p>
+          <h2>2. Information We Do Not Collect</h2>
+          <p>Because of the client-side architecture, we are technically unable to collect:</p>
+          <ul>
+            <li>The contents of the PDF or other files you process.</li>
+            <li>Personal data contained in your documents.</li>
+            <li>The file names of your documents.</li>
+            <li>Derived information or metadata from your files, beyond what a tool needs during an active session (and which is discarded immediately afterward).</li>
+          </ul>
+          <h2>3. Analytics and Tracking</h2>
+          <p>This site does not load analytics scripts, tracking pixels or third-party advertising cookies. If we add analytics in the future, this policy will be updated and only anonymous data that cannot be linked to any individual or document will be collected.</p>
+          <h2>4. Third-Party Libraries</h2>
+          <p>Dokumen Merah Putih is built with open-source libraries such as PDF-lib.js and PDF.js. These libraries are trusted by developers worldwide and work on the same client-side principle. Although we have reviewed them, we recommend reading their respective privacy policies for your own peace of mind. Interface fonts are loaded from Google Fonts, which may receive your IP address like any other web request.</p>
+          <h2>5. Security</h2>
+          <p>Because files are never sent to our servers over the internet, you are protected from data leaks in transit and from server-side storage. The security of your documents depends on the security of your own device and browser.</p>
+          <h2>6. Children's Privacy</h2>
+          <p>Our service is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+          <h2>7. Changes to This Policy</h2>
+          <p>This policy may be updated at any time. Changes will be announced on this page by updating the &ldquo;Last updated&rdquo; date above. Please review it periodically.</p>
+          <h2>8. Contact Us</h2>
+          <p>Questions about this policy can be sent through the <a href="/en/contact/">Contact</a> page.</p>
+        </div>
+      </div>
+    </section>
+  </StaticPage>

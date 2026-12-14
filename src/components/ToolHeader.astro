@@ -1,0 +1,25 @@
+---
+// Lightweight header for standalone tool pages: plain links, no JS.
+import Brand from './Brand.astro';
+import { useT } from '../i18n/index.js';
+import { LIVE_TOOLS, localizeTool, toolPath, tools, type Locale } from '../tools/registry.js';
+
+const { locale, altHref } = Astro.props as { locale: Locale; altHref: string };
+const t = useT(locale);
+const home = `/${locale}/`;
+const FEATURED = ['merge', 'split', 'compress', 'sign-pdf'];
+const live = FEATURED.map(id => tools.find(x => x.id === id)).filter(x => x && LIVE_TOOLS.has(x.id) && toolPath(x, locale)).map(x => localizeTool(x!, locale));
+---
+<header class="site-header">
+    <div class="dmp-container header-inner">
+        <Brand top={t.brand.top} bottom={t.brand.bottom} aria={t.brand.aria} href={home} />
+        <nav class="header-nav" aria-label={t.nav.label}>
+            {live.map(x => <a href={toolPath(x, locale)} aria-current={Astro.url.pathname === toolPath(x, locale) ? 'page' : undefined}>{x.name}</a>)}
+            <a href={`${home}#tools`}>{t.nav.all}</a>
+        </nav>
+        <div class="header-actions">
+            <a href={altHref} hreflang={t.nav.switchCode} lang={t.nav.switchCode} class="dmp-btn dmp-btn-secondary lang-switch" title={t.nav.switchTo} aria-label={`${t.nav.switchCode.toUpperCase()} - ${t.nav.switchTo}`}>{t.nav.switchCode.toUpperCase()}</a>
+            <a href={`${home}#tools`} class="dmp-btn dmp-btn-secondary">{t.nav.all}</a>
+        </div>
+    </div>
+</header>

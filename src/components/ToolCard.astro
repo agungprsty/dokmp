@@ -1,0 +1,22 @@
+---
+import { toolPath, type Tool } from '../tools/registry.js';
+import { useT } from '../i18n/index.js';
+const { tool, locale } = Astro.props as { tool: Tool; locale: 'id' | 'en' };
+const t = useT(locale);
+const href = toolPath(tool, locale);
+const Tag = href ? 'a' : 'button';
+---
+<!-- Static card rendered at build time; main.ts filters by toggling .hidden. -->
+<Tag class="tool-card" data-tool-id={tool.id} data-category={tool.category} data-popular={tool.popular ? '1' : undefined} href={href} type={href ? undefined : 'button'}>
+    <div class="tool-card-top">
+        <span class={`tool-icon-box ${tool.popular ? '' : 'is-navy'}`} aria-hidden="true"><i data-lucide={tool.icon} class="w-5 h-5"></i></span>
+    </div>
+    <div class="tool-body">
+        <div class="tool-title-row">
+            <h3 class="tool-title">{tool.name}</h3>
+            {tool.popular && <span class="tool-badge is-popular">{t.tools.popular}</span>}
+        </div>
+        <p class="tool-desc">{tool.subtitle}</p>
+    </div>
+    <i data-lucide="chevron-right" class="tool-chevron w-[18px] h-[18px]" aria-hidden="true"></i>
+</Tag>

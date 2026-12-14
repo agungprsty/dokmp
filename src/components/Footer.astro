@@ -1,0 +1,57 @@
+---
+import Brand from './Brand.astro';
+import { useT } from '../i18n/index.js';
+import { localizeTool, toolPath, tools, type Locale } from '../tools/registry.js';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useT(locale);
+const home = `/${locale}/`;
+const popularLinks = t.footer.popularIds.map(id => {
+    const x = tools.find(y => y.id === id);
+    if (!x) return { label: id, href: `${home}#tools` };
+    return { label: localizeTool(x, locale).name, href: toolPath(x, locale) ?? `${home}#tools` };
+});
+const pages: [string, string][] = locale === 'id'
+    ? [
+        [t.footer.links.about, '/id/tentang/'],
+        [t.footer.links.contact, '/id/kontak/'],
+        [t.footer.links.terms, '/id/syarat/'],
+        [t.footer.links.privacyPolicy, '/id/privasi/'],
+    ]
+    : [
+        [t.footer.links.about, '/en/about/'],
+        [t.footer.links.contact, '/en/contact/'],
+        [t.footer.links.terms, '/en/terms/'],
+        [t.footer.links.privacyPolicy, '/en/privacy/'],
+    ];
+---
+<footer class="site-footer">
+    <div class="dmp-container">
+        <div class="footer-grid">
+            <div>
+                <Brand top={t.brand.top} bottom={t.brand.bottom} aria={t.siteName} href={`${home}#top`} />
+                <p class="footer-mission">{t.footer.mission}</p>
+                <p class="footer-disclaimer">{t.footer.disclaimer}</p>
+            </div>
+            <div>
+                <h3 class="footer-col-title">{t.footer.popular}</h3>
+                <ul class="footer-list">
+                    {popularLinks.map(item => <li><a href={item.href}>{item.label}</a></li>)}
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-col-title">{t.footer.navTitle}</h3>
+                <ul class="footer-list">
+                    <li><a href={`${home}#tools`}>{t.footer.links.tools}</a></li>
+                    <li><a href={`${home}#privacy`}>{t.footer.links.privacy}</a></li>
+                    <li><a href={`${home}#faq`}>{t.footer.links.faq}</a></li>
+                    {pages.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>{t.footer.copyright}</span>
+            <span class="mono">{t.footer.tech}</span>
+        </div>
+    </div>
+</footer>

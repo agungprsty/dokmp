@@ -1,0 +1,12 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import { isLive, tools } from '../../tools/registry.js';
+
+export function getStaticPaths() {
+    return tools
+        .filter(t => isLive(t.id, 'id') && t.slugs.id)
+        .map(tool => ({ params: { slug: tool.slugs.id! }, props: { tool } }));
+}
+const { tool } = Astro.props;
+---
+<ToolPage locale="id" tool={tool} />

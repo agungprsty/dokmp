@@ -1,0 +1,36 @@
+---
+import { useT } from '../i18n/index.js';
+import type { Locale } from '../tools/registry.js';
+const { locale } = Astro.props as { locale: Locale };
+const t = useT(locale).modals;
+---
+<!-- Shared elements used by tool code (do not remove the ids) -->
+<div id="loader-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-50">
+    <div class="bg-gray-800 p-8 rounded-lg flex flex-col items-center gap-4 border border-gray-700 shadow-xl">
+        <div class="solid-spinner"></div>
+        <p id="loader-text" class="text-white text-lg font-medium">{t.processing}</p>
+    </div>
+</div>
+
+<div id="alert-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
+    <div class="bg-gray-800 max-w-sm w-full p-6 rounded-lg border border-gray-700 shadow-xl text-center">
+        <h3 id="alert-title" class="text-xl font-bold text-white mb-2">{t.notice}</h3>
+        <p id="alert-message" class="text-gray-300 mb-6"></p>
+        <button id="alert-ok" class="btn bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700">{t.ok}</button>
+    </div>
+</div>
+
+<div id="preview-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-40 p-4">
+    <div class="bg-white text-black rounded-lg shadow-xl w-full max-w-4xl h-[90vh] flex flex-col">
+        <div class="p-4 border-b flex justify-between items-center gap-2">
+            <h3 class="text-xl font-bold">{t.previewTitle}</h3>
+            <div class="flex gap-2">
+                <button id="preview-download-btn" class="btn bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700">{t.previewDownload}</button>
+                <button id="preview-close-btn" class="btn bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-gray-700">{t.previewClose}</button>
+            </div>
+        </div>
+        <div id="preview-content" class="p-4 sm:p-8 overflow-y-auto flex-grow"></div>
+    </div>
+</div>
+
+<div id="signature-ghost" class="hidden"></div>

@@ -1,0 +1,9 @@
+# Permanent redirects from the legacy Vite site (Section 7 of MIGRASI-ASTRO.md).
+# `/#tools` cannot be redirected server-side (fragments never reach the server); `/` -> `/id/#tools` is covered by `/`.
+/                /id/            301
+/index.html      /id/            301
+/about.html      /id/tentang/    301
+/contact.html    /id/kontak/     301
+/faq.html        /id/faq/        301
+/privacy.html    /id/privasi/    301
+/terms.html      /id/syarat/     301

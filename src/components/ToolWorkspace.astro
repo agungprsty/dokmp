@@ -1,0 +1,17 @@
+---
+import { useT } from '../i18n/index.js';
+import type { Locale } from '../tools/registry.js';
+interface Props { locale: Locale; toolId?: string; html?: string }
+const { locale, toolId, html } = Astro.props;
+const t = useT(locale);
+// Standalone page: the tool is rendered at build time and visible at once; no JS needed to see the UI.
+const standalone = Boolean(toolId);
+---
+<!-- Tool code looks these ids up (back-to-grid, tool-content); do not rename them. -->
+<div id="tool-interface" class:list={['workspace', { hidden: !standalone }]} data-tool-id={toolId}>
+    {standalone
+        ? <a href={`/${locale}/#tools`} id="back-to-grid" class="workspace-back"><i data-lucide="arrow-left" class="w-5 h-5"></i><span>{t.tools.back}</span></a>
+        : <button type="button" id="back-to-grid" class="workspace-back"><i data-lucide="arrow-left" class="w-5 h-5"></i><span>{t.tools.back}</span></button>}
+    <div id="tool-content" set:html={html} />
+    <noscript><p>{t.tools.noscript}</p></noscript>
+</div>

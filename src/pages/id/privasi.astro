@@ -1,0 +1,39 @@
+---
+import StaticPage from '../../components/StaticPage.astro';
+---
+<StaticPage locale="id" title={"Kebijakan Privasi — Dokumen Merah Putih"} description={"Kebijakan privasi Dokumen Merah Putih: berkas Anda diproses lokal di browser dan tidak pernah diunggah."} path="/id/privasi/" altPath="/en/privacy/">
+    <section class="section">
+      <div class="dmp-container">
+        <div class="section-header is-centered">
+          <h1 class="section-title">Kebijakan Privasi</h1>
+          <p class="section-subtitle">Terakhir diperbarui: 12 Desember 2026</p>
+        </div>
+        <div class="prose page-narrow">
+          <h2>1. Komitmen Privasi Kami</h2>
+          <p>Dokumen Merah Putih (&ldquo;kami&rdquo;) adalah layanan yang berfokus pada privasi. Prinsip kami sederhana: <strong>berkas Anda adalah milik Anda</strong>. Kami tidak dan tidak bisa melihat, mengakses, menyimpan, atau membagikan dokumen Anda. Seluruh pemrosesan PDF berlangsung di komputer atau ponsel Anda sendiri, di dalam browser (sisi klien).</p>
+          <h3>1.1 Prinsip Sisi Klien</h3>
+          <p>Berbeda dari layanan PDF daring lain, Dokumen Merah Putih tidak mengunggah berkas Anda ke server untuk diproses. Alat yang Anda pakai ditenagai pustaka JavaScript dan WebAssembly yang berjalan langsung di perangkat Anda, sehingga data tidak pernah meninggalkan perangkat.</p>
+          <h2>2. Informasi yang Tidak Kami Kumpulkan</h2>
+          <p>Karena arsitektur sisi klien, secara teknis kami tidak dapat mengumpulkan:</p>
+          <ul>
+            <li>Isi berkas PDF atau dokumen lain yang Anda proses.</li>
+            <li>Data pribadi yang ada di dalam dokumen Anda.</li>
+            <li>Nama berkas dokumen Anda.</li>
+            <li>Informasi turunan atau metadata dari berkas Anda, di luar yang diperlukan alat selama sesi aktif (dan langsung dibuang setelahnya).</li>
+          </ul>
+          <h2>3. Analitik dan Pelacakan</h2>
+          <p>Situs ini tidak memuat skrip analitik, piksel pelacak, atau cookie iklan pihak ketiga. Bila di kemudian hari kami menambahkan analitik, kebijakan ini akan diperbarui dan hanya data anonim yang tidak dapat dikaitkan dengan individu atau dokumen yang akan dikumpulkan.</p>
+          <h2>4. Pustaka Pihak Ketiga</h2>
+          <p>Dokumen Merah Putih dibangun dengan pustaka sumber terbuka seperti PDF-lib.js dan PDF.js. Pustaka tersebut dipercaya pengembang di seluruh dunia dan bekerja dengan prinsip sisi klien yang sama. Meski telah kami tinjau, kami menyarankan Anda membaca kebijakan privasi masing-masing demi ketenangan Anda sendiri. Font antarmuka dimuat dari Google Fonts, yang dapat menerima alamat IP Anda sebagaimana permintaan web pada umumnya.</p>
+          <h2>5. Keamanan</h2>
+          <p>Karena berkas tidak pernah dikirim ke server kami lewat internet, Anda terlindung dari kebocoran data saat transit maupun penyimpanan di server. Keamanan dokumen Anda bergantung pada keamanan perangkat dan browser Anda sendiri.</p>
+          <h2>6. Privasi Anak</h2>
+          <p>Layanan kami tidak ditujukan bagi anak di bawah 13 tahun, dan kami tidak dengan sengaja mengumpulkan informasi pribadi dari anak-anak.</p>
+          <h2>7. Perubahan Kebijakan</h2>
+          <p>Kebijakan ini dapat diperbarui sewaktu-waktu. Perubahan akan diumumkan di halaman ini dengan memperbarui tanggal &ldquo;Terakhir diperbarui&rdquo; di atas. Mohon tinjau secara berkala.</p>
+          <h2>8. Hubungi Kami</h2>
+          <p>Pertanyaan tentang kebijakan ini dapat disampaikan lewat halaman <a href="/id/kontak/">Kontak</a>.</p>
+        </div>
+      </div>
+    </section>
+  </StaticPage>

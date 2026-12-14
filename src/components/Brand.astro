@@ -1,0 +1,16 @@
+---
+interface Props { top: string; bottom: string; aria: string; href: string }
+const { top, bottom, aria, href } = Astro.props;
+---
+<a href={href} class="brand" title={aria}>
+    <svg class="brand-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <path d="M7 3.5H20.5L27 10V28.5C27 29.6046 26.1046 30.5 25 30.5H9C7.89543 30.5 7 29.6046 7 28.5V3.5Z" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2" stroke-linejoin="round" />
+        <path d="M8 13H26V20H8V13Z" fill="#C81E1E" />
+        <path d="M20.5 3.5V10H27" fill="#F6F4EF" stroke="#1B2A4A" stroke-width="2" stroke-linejoin="round" />
+        <path d="M11 24.5H23" stroke="#1B2A4A" stroke-width="1.75" stroke-linecap="round" />
+    </svg>
+    <span class="brand-wordmark">
+        <span class="brand-top">{top}</span>
+        <span class="brand-bottom">{bottom}</span>
+    </span>
+</a>

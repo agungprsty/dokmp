@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolHeader from '../components/ToolHeader.astro';
+import Footer from '../components/Footer.astro';
+import ToolWorkspace from '../components/ToolWorkspace.astro';
+import ToolModals from '../components/ToolModals.astro';
+import { useT } from '../i18n/index.js';
+import { toolContentId } from '../i18n/tools-id.js';
+import { toolContentEn } from '../i18n/tools-en.js';
+import { messagesEn } from '../i18n/messages-en.js';
+import { withMessages } from '../i18n/runtime.js';
+import { toolTemplates } from '../js/toolTemplates.js';
+import { isLive, localizeTool, otherLocale, toolPath, tools, type Locale, type Tool } from '../tools/registry.js';
+
+const { locale, tool: baseTool } = Astro.props as { locale: Locale; tool: Tool };
+const t = useT(locale);
+const tool = localizeTool(baseTool, locale);
+const content = (locale === 'en' ? toolContentEn : toolContentId)[tool.id];
+if (!content) throw new Error(`Missing ${locale} SEO content for tool "${tool.id}"`);
+const other = otherLocale(locale);
+const needs: ('signature-fonts')[] = [
+    ...(tool.id === 'sign-pdf' ? (['signature-fonts'] as const) : []),
+];
+const alternates: Partial<Record<Locale, string>> = { [locale]: toolPath(tool, locale)! };
+if (isLive(tool.id, other)) alternates[other] = toolPath(tool, other)!;
+const altHref = alternates[other] ?? `/${other}/`;
+const html = withMessages(locale === 'en' ? messagesEn : {}, () => toolTemplates[tool.id]());
+
+const path = toolPath(tool, locale)!;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const related = content.related
+    .map(id => tools.find(x => x.id === id))
+    .filter((x): x is Tool => Boolean(x && toolPath(x, locale)))
+    .map(x => localizeTool(x, locale));
+
+const jsonLd = [
+    {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: tool.name,
+        description: content.description,
+        url: abs(path),
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Any (web browser)',
+        inLanguage: t.lang,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: locale === 'en' ? 'USD' : 'IDR' },
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: content.faq.map(i => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: t.toolPage.home, item: abs(`/${locale}/`) },
+            { '@type': 'ListItem', position: 2, name: tool.name, item: abs(path) },
+        ],
+    },
+];
+---
+<Base title={content.title} description={content.description} locale={locale} path={path} alternates={alternates} jsonLd={jsonLd} needs={needs}>
+    <ToolHeader locale={locale} altHref={altHref} />
+
+    <main id="top">
+        <section class="tool-hero">
+            <div class="dmp-container">
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href={`/${locale}/`}>{t.toolPage.home}</a> / <span>{tool.name}</span></nav>
+                <h1>{content.h1}</h1>
+                <p>{content.intro}</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="dmp-container">
+                <ToolWorkspace locale={locale} toolId={tool.id} html={html} />
+            </div>
+        </section>
+
+        <article class="section tool-article-wrap">
+            <div class="dmp-container tool-article">
+                <h2>{t.toolPage.howTo(tool.name)}</h2>
+                <ol class="tool-steps">{content.steps.map(s => <li>{s}</li>)}</ol>
+
+                {content.sections.map(s => (<>
+                    <h2>{s.heading}</h2>
+                    <p>{s.body}</p>
+                </>))}
+
+                <h2>{t.toolPage.faq}</h2>
+                <div class="faq-list">
+                    {content.faq.map(i => (
+                        <details class="faq-item">
+                            <summary><span>{i.q}</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                            <p class="faq-answer">{i.a}</p>
+                        </details>
+                    ))}
+                </div>
+
+                {related.length > 0 && (<>
+                    <h2>{t.toolPage.related}</h2>
+                    <ul class="related-list">
+                        {related.map(r => <li><a href={toolPath(r, locale)}>{r.name}<span>{r.subtitle}</span></a></li>)}
+                    </ul>
+                </>)}
+            </div>
+        </article>
+    </main>
+
+    <Footer locale={locale} />
+    <ToolModals locale={locale} />
+
+    <script>
+        import '../js/tool-page.ts';
+    </script>
+</Base>

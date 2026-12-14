@@ -1,0 +1,57 @@
+---
+import '../css/styles.css';
+import '../css/landing.css';
+import { defaultLocale, useT } from '../i18n/index.js';
+import type { Locale } from '../tools/registry.js';
+
+interface Props {
+    title: string;
+    description: string;
+    locale: Locale;
+    /** Path of this page including locale prefix and trailing slash, e.g. "/id/". */
+    path: string;
+    /** Only locales that really have this page; drives hreflang. */
+    alternates?: Partial<Record<Locale, string>>;
+    jsonLd?: object | object[];
+    /** Heavy, tool-specific head resources; most pages need none. */
+    needs?: ('signature-fonts')[];
+    noindex?: boolean;
+}
+
+const { title, description, locale, path, alternates = { [locale]: path }, jsonLd, needs = [], noindex = false } = Astro.props;
+const t = useT(locale);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const canonical = abs(path);
+---
+
+<!doctype html>
+<html lang={t.lang} class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#F6F4EF" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex" />}
+        <link rel="canonical" href={canonical} />
+        {Object.entries(alternates).map(([l, p]) => <link rel="alternate" hreflang={l} href={abs(p)} />)}
+        {alternates[defaultLocale] && <link rel="alternate" hreflang="x-default" href={abs(alternates[defaultLocale]!)} />}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={t.siteName} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={t.locale} />
+        <meta name="twitter:card" content="summary" />
+        {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        {/* Handwriting fonts are only used by the signature tool */}
+        {needs.includes('signature-fonts') && <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Kalam:wght@300;400;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cedarville+Cursive&display=swap" rel="stylesheet" />}
+        <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    </head>
+    <body class="dmp">
+        <slot />
+    </body>
+</html>

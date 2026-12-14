@@ -1,0 +1,69 @@
+---
+import StaticPage from '../../components/StaticPage.astro';
+---
+<StaticPage locale="id" title={"Pertanyaan Umum — Dokumen Merah Putih"} description={"Jawaban atas pertanyaan umum seputar privasi, batasan, dan cara kerja Dokumen Merah Putih."} path="/id/faq/" altPath="/en/faq/">
+    <section class="section">
+      <div class="dmp-container">
+        <div class="section-header is-centered">
+          <h1 class="section-title">Pertanyaan Umum</h1>
+          <p class="section-subtitle">Jawaban untuk hal-hal yang paling sering ditanyakan tentang Dokumen Merah Putih.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Apakah berkas saya aman dan privat?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Ya. Ini fitur terpenting kami. Semua pemrosesan berlangsung 100% secara lokal di browser Anda. Berkas tidak pernah diunggah ke server mana pun, sehingga kami maupun pihak lain tidak dapat melihatnya.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Apakah Dokumen Merah Putih benar-benar gratis?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Ya, gratis sepenuhnya dan tanpa syarat tersembunyi: tanpa biaya, langganan, batas pemakaian, maupun fitur khusus berbayar.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Apakah saya perlu internet untuk memakai alat-alatnya?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Setelah situs dimuat pertama kali, sebagian besar alat tetap berjalan offline karena pustaka pemrosesan sudah ada di browser Anda. Alat tertentu yang butuh data eksternal (misalnya gambar dari web) mungkin memerlukan koneksi.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Adakah batas ukuran berkas atau jumlah pemakaian?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Tidak ada batas buatan pada ukuran berkas, jumlah berkas, atau seberapa sering Anda memakai alat. Batas praktisnya hanya kemampuan prosesor dan memori perangkat Anda; berkas yang sangat besar atau kompleks bisa lebih lama diproses.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Mengapa PDF saya gagal diproses?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Kegagalan jarang terjadi, tetapi bisa disebabkan oleh:</p><ul><li>PDF rusak atau tidak sesuai spesifikasi standar.</li><li>Berkas terkunci password yang tidak Anda miliki. Gunakan alat Buka Kunci PDF terlebih dahulu.</li><li>Berkas berupa formulir dinamis &ldquo;XFA&rdquo; yang belum didukung sebagian alat.</li></ul></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Apakah Dokumen Merah Putih melacak aktivitas saya?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Tidak. Situs ini tidak memuat skrip pelacak atau analitik pihak ketiga, dan tidak mengumpulkan informasi pribadi maupun isi berkas Anda.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Teknologi apa yang dipakai?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Dokumen Merah Putih memakai teknologi web modern. Pustaka JavaScript seperti <strong>PDF-lib.js</strong>, <strong>PDF.js</strong>, dan <strong>PDFKit.js</strong> berjalan langsung di browser (sebagian lewat WebAssembly), sehingga pemrosesan sekelas server terjadi tanpa data Anda meninggalkan perangkat. Proyek ini berbasis open-source BentoPDF.</p></div>
+          </details>
+        </div>
+        <div class="cta-card">
+          <h2 class="section-title">Masih ada pertanyaan?</h2>
+          <p class="section-subtitle">Kunjungi halaman Kontak untuk cara menghubungi kami.</p>
+          <a href="/id/kontak/" class="dmp-btn dmp-btn-primary">Hubungi Kami</a>
+        </div>
+      </div>
+    </section>
+  </StaticPage>

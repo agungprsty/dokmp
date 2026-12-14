@@ -1,0 +1,69 @@
+---
+import StaticPage from '../../components/StaticPage.astro';
+---
+<StaticPage locale="en" title={"FAQ — Dokumen Merah Putih"} description={"Answers to common questions about privacy, limits and how Dokumen Merah Putih works, from offline use to file handling."} path="/en/faq/" altPath="/id/faq/">
+    <section class="section">
+      <div class="dmp-container">
+        <div class="section-header is-centered">
+          <h1 class="section-title">Frequently Asked Questions</h1>
+          <p class="section-subtitle">Answers to the things people ask most often about Dokumen Merah Putih.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Are my files safe and private?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Yes. This is our most important feature. All processing happens 100% locally in your browser. Files are never uploaded to any server, so neither we nor anyone else can see them.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Is Dokumen Merah Putih really free?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Yes, completely free with no hidden conditions: no fees, subscriptions, usage limits or paid-only features.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Do I need an internet connection to use the tools?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Once the site has loaded for the first time, most tools keep working offline because the processing libraries are already in your browser. Certain tools that need external data (such as images from the web) may require a connection.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Is there a file size or usage limit?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>There are no artificial limits on file size, number of files, or how often you use the tools. The only practical limit is your device's processor and memory; very large or complex files can take longer to process.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Why did my PDF fail to process?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Failures are rare, but they can be caused by:</p><ul><li>A corrupted PDF, or one that doesn't follow the standard specification.</li><li>A file locked with a password you don't have. Use the Unlock PDF tool first.</li><li>A dynamic &ldquo;XFA&rdquo; form, which some tools don't support yet.</li></ul></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Does Dokumen Merah Putih track my activity?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>No. This site doesn't load third-party tracking or analytics scripts, and it doesn't collect personal information or the contents of your files.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>What technology does it use?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Dokumen Merah Putih uses modern web technology. JavaScript libraries such as <strong>PDF-lib.js</strong>, <strong>PDF.js</strong> and <strong>PDFKit.js</strong> run directly in your browser (some through WebAssembly), so you get server-grade processing without your data ever leaving your device. The project is based on the open-source BentoPDF.</p></div>
+          </details>
+        </div>
+        <div class="cta-card">
+          <h2 class="section-title">Still have questions?</h2>
+          <p class="section-subtitle">Visit the Contact page to find out how to reach us.</p>
+          <a href="/en/contact/" class="dmp-btn dmp-btn-primary">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+  </StaticPage>
