@@ -50,8 +50,17 @@ const canonical = abs(path);
         {/* Handwriting fonts are only used by the signature tool */}
         {needs.includes('signature-fonts') && <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Kalam:wght@300;400;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cedarville+Cursive&display=swap" rel="stylesheet" />}
         <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+        <link rel="apple-touch-icon" href="/images/icon-192.png" />
+        <link rel="manifest" href="/manifest.webmanifest" />
     </head>
     <body class="dmp">
         <slot />
+        <script is:inline>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/sw.js').catch(function () {});
+                });
+            }
+        </script>
     </body>
 </html>

@@ -53,7 +53,7 @@ export const en: Dict = {
         subtitleAfter:
             ' free PDF tools. Your ID cards, diplomas, and work files are processed 100% locally on your device.',
         checksLabel: 'Service guarantees',
-        checks: ['Free, No Watermark', 'No Login', 'Works Offline'],
+        checks: ['Free', 'No Login', 'Works Offline'],
         ctaTools: 'Browse All Tools',
         ctaPrivacy: 'How Privacy Works',
         statsLabel: 'Dokumen Merah Putih statistics',

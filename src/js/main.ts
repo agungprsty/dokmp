@@ -118,6 +118,29 @@ const init = () => {
     allPanel.querySelectorAll<HTMLElement>('.nav-rail-btn').forEach(b =>
         ['pointerenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => showNavCat(b.dataset.navCat))));
 
+    const hero = document.getElementById('hero-section');
+    if (hero && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let raf = 0;
+        let x = 0;
+        let y = 0;
+        const paint = () => {
+            raf = 0;
+            const rect = hero.getBoundingClientRect();
+            hero.style.setProperty('--mx', `${x - rect.left}px`);
+            hero.style.setProperty('--my', `${y - rect.top}px`);
+            hero.style.setProperty('--hero-glow', '1');
+        };
+        hero.addEventListener('pointermove', e => {
+            x = e.clientX;
+            y = e.clientY;
+            if (!raf) raf = requestAnimationFrame(paint);
+        });
+        hero.addEventListener('pointerleave', () => {
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+            hero.style.setProperty('--hero-glow', '0');
+        });
+    }
+
     createIcons({ icons });
 };
 

@@ -32,10 +32,6 @@ const jsonLd = [
     <main id="top">
         <section id="hero-section" class="hero">
             <div class="dmp-container">
-                <div class="hero-badge">
-                    <span class="hero-badge-dot" aria-hidden="true"></span>
-                    <span>{t.hero.badge}</span>
-                </div>
                 <h1 class="hero-title">{t.hero.titleBefore}<span class="accent">{t.hero.titleAccent}</span>{t.hero.titleAfter}</h1>
                 <p class="hero-subtitle">{t.hero.subtitleBefore}<span id="hero-tools">{tools.length}</span>{t.hero.subtitleAfter}</p>
 
@@ -48,32 +44,9 @@ const jsonLd = [
                     ))}
                 </div>
 
-                <div class="hero-cta-group">
-                    <a href="#tools" class="dmp-btn dmp-btn-primary">{t.hero.ctaTools}</a>
-                    <a href="#privacy" class="dmp-btn dmp-btn-secondary">{t.hero.ctaPrivacy}</a>
-                </div>
-
-                <div class="stats-strip" aria-label={t.hero.statsLabel}>
-                    {t.hero.stats.map((s, i) => (
-                        <div class="stat-cell">
-                            <span class="stat-value" id={i === 0 ? 'stat-tools' : undefined}>{i === 0 ? tools.length : s.value}</span>
-                            <span class="stat-label">{s.label}</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        <section id="tools" class="section">
-            <div class="dmp-container">
-                <div id="tools-header" class="section-header">
-                    <h2 class="section-title">{t.tools.title}</h2>
-                    <p class="section-subtitle">{t.tools.subtitle}</p>
-                </div>
-
-                <div id="grid-view">
-                    <div class="tools-toolbar">
-                        <div class="toolbar-row">
+                <div id="tools" class="tools-dock">
+                    <div id="grid-view">
+                        <div class="tools-toolbar">
                             <div class="search-box">
                                 <svg class="search-box-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
                                 <label for="tool-search" class="sr-only">{t.tools.searchLabel}</label>
@@ -84,37 +57,37 @@ const jsonLd = [
                                 </button>
                             </div>
 
-                            <div class="view-switcher" role="group" aria-label={t.tools.viewSwitcher}>
-                                <button type="button" id="view-default-btn" class="view-btn is-active" aria-label={t.tools.viewDefault} title={t.tools.viewDefault}>
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6" /><line x1="8" x2="21" y1="12" y2="12" /><line x1="8" x2="21" y1="18" y2="18" /><line x1="3" x2="3.01" y1="6" y2="6" /><line x1="3" x2="3.01" y1="12" y2="12" /><line x1="3" x2="3.01" y1="18" y2="18" /></svg>
-                                </button>
-                                <button type="button" id="view-compact-btn" class="view-btn" aria-label={t.tools.viewCompact} title={t.tools.viewCompact}>
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg>
-                                </button>
+                            <div class="toolbar-controls">
+                                <label for="category-select" class="sr-only">{t.tools.category}</label>
+                                <select id="category-select" class="category-select">
+                                    {[ALL, POPULAR, ...categoriesFor(locale)].map(n => <option value={n}>{categoryLabel(n, locale)}</option>)}
+                                </select>
+
+                                <div class="view-switcher" role="group" aria-label={t.tools.viewSwitcher}>
+                                    <button type="button" id="view-default-btn" class="view-btn is-active" aria-label={t.tools.viewDefault} title={t.tools.viewDefault}>
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6" /><line x1="8" x2="21" y1="12" y2="12" /><line x1="8" x2="21" y1="18" y2="18" /><line x1="3" x2="3.01" y1="6" y2="6" /><line x1="3" x2="3.01" y1="12" y2="12" /><line x1="3" x2="3.01" y1="18" y2="18" /></svg>
+                                    </button>
+                                    <button type="button" id="view-compact-btn" class="view-btn" aria-label={t.tools.viewCompact} title={t.tools.viewCompact}>
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg>
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="category-filter">
-                            <label for="category-select" class="category-label">{t.tools.category}</label>
-                            <select id="category-select" class="category-select">
-                                {[ALL, POPULAR, ...categoriesFor(locale)].map(n => <option value={n}>{categoryLabel(n, locale)}</option>)}
-                            </select>
+                        <div class="tools-meta-row">
+                            <span id="tools-count" class="mono" data-count-template={t.tools.count(0).replace('0', '{n}')}>{t.tools.count(tools.length)}</span>
+                            <span>{t.tools.zeroKb}</span>
                         </div>
-                    </div>
 
-                    <div class="tools-meta-row">
-                        <span id="tools-count" class="mono" data-count-template={t.tools.count(0).replace('0', '{n}')}>{t.tools.count(tools.length)}</span>
-                        <span>{t.tools.zeroKb}</span>
-                    </div>
+                        <div id="tool-grid" class="tools-grid">
+                            {tools.map(tool => <ToolCard tool={tool} locale={locale} />)}
+                        </div>
 
-                    <div id="tool-grid" class="tools-grid">
-                        {tools.map(tool => <ToolCard tool={tool} locale={locale} />)}
-                    </div>
-
-                    <div id="tools-empty" class="empty-state">
-                        <p style="margin: 0; font-weight: 700; color: var(--navy);">{t.tools.emptyTitle}</p>
-                        <p style="margin: 4px 0 16px; font-size: 0.875rem; color: var(--muted);">{t.tools.emptyHint}</p>
-                        <button type="button" id="reset-filters-btn" class="dmp-btn dmp-btn-secondary">{t.tools.emptyReset}</button>
+                        <div id="tools-empty" class="empty-state">
+                            <p style="margin: 0; font-weight: 700; color: var(--navy);">{t.tools.emptyTitle}</p>
+                            <p style="margin: 4px 0 16px; font-size: 0.875rem; color: var(--muted);">{t.tools.emptyHint}</p>
+                            <button type="button" id="reset-filters-btn" class="dmp-btn dmp-btn-secondary">{t.tools.emptyReset}</button>
+                        </div>
                     </div>
                 </div>
             </div>

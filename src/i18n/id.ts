@@ -51,7 +51,7 @@ export const id = {
         subtitleAfter:
             ' alat PDF gratis di Dokumen Merah Putih. Berkas KTP, ijazah, dan dokumen kerja diproses 100% lokal di perangkat Anda.',
         checksLabel: 'Jaminan layanan',
-        checks: ['Gratis Tanpa Watermark', 'Tanpa Login', 'Berjalan Offline'],
+        checks: ['Gratis', 'Tanpa Login', 'Berjalan Offline'],
         ctaTools: 'Jelajahi Semua Alat',
         ctaPrivacy: 'Cara Kerja Privasi',
         statsLabel: 'Statistik Dokumen Merah Putih',
