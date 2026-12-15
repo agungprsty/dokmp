@@ -251,24 +251,15 @@ async function runOCR() {
  * Sets up the UI and event listeners for the OCR tool.
  */
 export function setupOcrTool() {
-    const langSearch = document.getElementById('lang-search');
     const langList = document.getElementById('lang-list');
     const selectedLangsDisplay = document.getElementById('selected-langs-display');
     const processBtn = document.getElementById('process-btn');
-
-    langSearch.addEventListener('input', () => {
-        // @ts-expect-error TS(2339) FIXME: Property 'value' does not exist on type 'HTMLEleme... Remove this comment to see the full error message
-        const searchTerm = langSearch.value.toLowerCase();
-        langList.querySelectorAll('label').forEach(label => {
-            label.style.display = label.textContent.toLowerCase().includes(searchTerm) ? '' : 'none';
-        });
-    });
 
     // Update the display of selected languages
     langList.addEventListener('change', () => {
         const selected = Array.from(langList.querySelectorAll('.lang-checkbox:checked'))
             // @ts-expect-error TS(2339) FIXME: Property 'value' does not exist on type 'Element'.
-            .map(cb => tesseractLanguages[cb.value]);
+            .map(cb => tesseractLanguages()[cb.value]);
         selectedLangsDisplay.textContent = selected.length > 0 ? selected.join(', ') : t('Tidak ada');
         // @ts-expect-error TS(2339) FIXME: Property 'disabled' does not exist on type 'HTMLEl... Remove this comment to see the full error message
         processBtn.disabled = selected.length === 0;

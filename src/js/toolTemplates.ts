@@ -1115,9 +1115,8 @@ compress: () => `
         <div>
             <label class="block mb-2 text-sm font-medium text-gray-300">${t('Bahasa dalam Dokumen')}</label>
             <div class="relative">
-                <input type="text" id="lang-search" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg p-2.5 mb-2" placeholder="${t('Cari bahasa...')}">
-                <div id="lang-list" class="max-h-48 overflow-y-auto border border-gray-600 rounded-lg p-2 bg-gray-900">
-                    ${Object.entries(tesseractLanguages).map(([code, name]) => `
+                <div id="lang-list" class="border border-gray-600 rounded-lg p-2 bg-gray-900">
+                    ${Object.entries(tesseractLanguages()).map(([code, name]) => `
                         <label class="flex items-center gap-2 p-2 rounded-md hover:bg-gray-700 cursor-pointer">
                             <input type="checkbox" value="${code}" class="lang-checkbox w-4 h-4 rounded text-indigo-600 bg-gray-700 border-gray-600 focus:ring-indigo-500">
                             ${name}
@@ -1175,7 +1174,7 @@ compress: () => `
             </button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-            <button id="download-txt-btn" class="btn w-full bg-gray-700 text-white font-semibold py-3 rounded-lg hover:bg-gray-600">${t('Unduh sebagai .txt')}</button>
+            <button id="download-txt-btn" class="btn w-full bg-indigo-600 text-white font-semibold py-3 rounded-lg hover:bg-indigo-700">${t('Unduh sebagai .txt')}</button>
             <button id="download-searchable-pdf" class="btn w-full bg-green-600 text-white font-semibold py-3 rounded-lg hover:bg-green-700">${t('Unduh PDF yang Dapat Dicari')}</button>
         </div>
     </div>

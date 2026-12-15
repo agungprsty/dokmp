@@ -27,3 +27,6 @@ dist-ssr
 coverage/
 *.lcov
 
+
+# E2E tests (local only)
+testing/
